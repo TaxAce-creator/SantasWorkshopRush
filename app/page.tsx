@@ -2,6 +2,8 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {W,H,paint,type Stroke,type Data,type Pt} from '../lib/draw';
 import {prop,PROPS,startBed} from '../lib/sfx';
+import {musicInit,isMuted,setDuck,toggleMute} from '../lib/music';
+function MusicBtn({host,duck}:{host:boolean,duck:boolean}){const [m,setM]=useState(true);useEffect(()=>{musicInit(!host);setM(isMuted())},[host]);useEffect(()=>{setDuck(duck)},[duck]);return <button className="musicBtn" onClick={()=>setM(toggleMute())} aria-label="Toggle background music" title="Background music">{m?'🔇 Music off':'🎵 Music on'}</button>}
 type Kit={colors:string[];sizes:number[];stamps:string[];guide:boolean};
 type Q={idx:number;text:string}|null;
 type Game={role:'host'|'player';name:string;team:number;serverNow:string;
@@ -109,21 +111,22 @@ export default function Home(){
  const roundAwards=game.awards.filter(x=>x.rnd===rnd);
  const last=rnd===game.totalRounds-1;
 
- if(phase==='intro')return <div className="intro">
+ if(phase==='intro')return <div className="intro"><MusicBtn host={isHost} duck={playing}/>
   <div className="stars"/><div className="moon"/>
   <div className="lights">{[...Array(26)].map((_,i)=><i key={i} className={`bulb c${i%4}`}/>)}</div>
   {[...Array(46)].map((_,i)=>{const z=2+(i*5)%5;return <span key={i} className="flake" style={{left:`${(i*29)%100}%`,width:z,height:z,animationDuration:`${10+(i*5)%10}s`,animationDelay:`-${(i*3)%16}s`}}/>})}
   <svg className="shopSvg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
    <path d="M0 250 Q220 190 450 245 T900 230 T1200 215 V420 H0Z" fill="#8fa8c8"/>
-   {[[90,250,60],[170,262,44],[1010,240,64],[1100,250,48]].map(([x,y,h],i)=><g key={i}><polygon points={`${x-h*.45},${y+h} ${x},${y-h} ${x+h*.45},${y+h}`} fill="#13294a"/><polygon points={`${x-h*.2},${y-h*.4} ${x},${y-h} ${x+h*.2},${y-h*.4}`} fill="#eef4fb"/></g>)}
+   {[[90,250,60],[170,262,44],[330,262,50],[400,270,36]].map(([x,y,h],i)=><g key={i}><polygon points={`${x-h*.45},${y+h} ${x},${y-h} ${x+h*.45},${y+h}`} fill="#13294a"/><polygon points={`${x-h*.2},${y-h*.4} ${x},${y-h} ${x+h*.2},${y-h*.4}`} fill="#eef4fb"/></g>)}
    <path d="M0 330 Q250 270 520 325 T1000 305 T1200 300 V420 H0Z" fill="#cfdceb"/>
+   <g transform="translate(522 91) scale(.75)">
    <rect x="400" y="215" width="400" height="150" fill="#4a2c28"/>
    <polygon points="370,222 600,98 830,222" fill="#2a1a1c"/><polygon points="370,222 600,98 830,222 806,222 600,114 394,222" fill="#f5f9fd"/>
    <rect x="690" y="108" width="40" height="70" fill="#5a3732"/><rect x="684" y="102" width="52" height="12" rx="4" fill="#f5f9fd"/>
    <rect x="575" y="290" width="50" height="75" rx="2" fill="#1d1012"/><circle cx="612" cy="330" r="3" fill="#e9cf93"/>
-   {[[430,255],[490,255],[700,255],[760,255]].map(([x,y],i)=><g key={i}><rect className={`win w${i%3}`} x={x} y={y} width="42" height="50" rx="2"/><path d={`M${x+21} ${y}V${y+50}M${x} ${y+25}H${x+42}`} stroke="#4a2c28" strokeWidth="3"/></g>)}
+   {[[430,255],[490,255],[700,255],[760,255]].map(([x,y],i)=><g key={i}><rect className={`win w${i%3}`} x={x} y={y} width="42" height="50" rx="2"/><path d={`M${x+21} ${y}V${y+50}M${x} ${y+25}H${x+42}`} stroke="#4a2c28" strokeWidth="3"/></g>)}</g>
    <path d="M0 365 Q300 335 620 360 T1200 350 V420 H0Z" fill="#f6f9fd"/>
-   {[[250,360,54],[330,368,38],[930,358,56],[1040,366,40]].map(([x,y,h],i)=><g key={i}><polygon points={`${x-h*.45},${y} ${x},${y-h*1.5} ${x+h*.45},${y}`} fill="#0f2a2a"/><polygon points={`${x-h*.22},${y-h*.9} ${x},${y-h*1.5} ${x+h*.22},${y-h*.9}`} fill="#eef4fb"/></g>)}
+   {[[250,360,54],[330,368,38],[560,364,44],[640,368,34]].map(([x,y,h],i)=><g key={i}><polygon points={`${x-h*.45},${y} ${x},${y-h*1.5} ${x+h*.45},${y}`} fill="#0f2a2a"/><polygon points={`${x-h*.22},${y-h*.9} ${x},${y-h*1.5} ${x+h*.22},${y-h*.9}`} fill="#eef4fb"/></g>)}
   </svg>
   <div className="smoke s1"/><div className="smoke s2"/><div className="smoke s3"/>
   <div className="introTop"><span>{isHost?'GAME MASTER':'PARTICIPANT'} · {game.name}{myTeam?` · Team ${myTeam}`:''}</span><button onClick={logout}>Exit</button></div>
@@ -136,7 +139,7 @@ export default function Home(){
    {err&&<p className="error">{err}</p>}
   </div></div>;
 
- return <div className="shell">
+ return <div className="shell"><MusicBtn host={isHost} duck={playing}/>
   <header><div><div className="brand">🎄 SANTA'S WORKSHOP RUSH</div><span className="muted">{isHost?'GAME MASTER':'PARTICIPANT'} · {game.name}{myTeam?` · Team ${myTeam}`:''}</span></div>
    <div className="headRight"><strong>ROUND {rnd+1} / {game.totalRounds}</strong><strong className="timer">{phase==='drawing'?fmt(remaining):'--:--'}</strong><button onClick={logout}>Exit</button></div></header>
   <div className="leaderboard">{game.scores.map(s=><div key={s.team} className={`team t${s.team}${s.team===myTeam?' mine':''}`}><span>TEAM {s.team}{s.team===myTeam?' (you)':''}</span><b>{s.points} pts</b></div>)}</div>
@@ -172,4 +175,7 @@ export default function Home(){
   <footer>One Game Master runs every round · Shared team canvas · Votes decide the winners · Santa's Workshop Rush</footer>
  </div>;
 }
+
+
+
 

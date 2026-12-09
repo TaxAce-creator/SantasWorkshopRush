@@ -97,3 +97,5 @@ footer{text-align:center;padding:20px}
 @media(prefers-reduced-motion:reduce){.intro *{animation-duration:0s!important;animation-iteration-count:1!important}}
 @media(prefers-reduced-motion:reduce){.intro *{animation-duration:0s!important;animation-iteration-count:1!important}}
 .introContent{padding-bottom:22vh}.introContent .props button{background:#ffffff14;border:1px solid #e9cf9366;border-radius:999px;color:#f4efe4;font-size:13px}.introContent .props .muted,.introContent .props span{color:#c9d6e6}
+.smoke{left:88%;bottom:35vh}
+.musicBtn{position:fixed;right:14px;bottom:14px;z-index:60;padding:8px 14px;border-radius:999px;font-size:13px;background:#0c1a30cc;border:1px solid #e9cf9388;color:#fbf7ee;backdrop-filter:blur(4px)}
