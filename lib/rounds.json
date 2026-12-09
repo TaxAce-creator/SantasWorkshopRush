@@ -6,9 +6,20 @@
   "points": 5,
   "items": [
    {
+    "kind": "guide",
+    "label": "Guide outline",
+    "q": "Besides Rudolph, how many reindeer pull Santa's sleigh? Type the number.",
+    "a": "EIGHT|8",
+    "hint": "The famous poem names them: Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner and Blitzen."
+   },
+   {
     "kind": "color",
-    "label": "Red and green paint",
+    "label": "Snow paint, red & green + thick brushes",
     "colors": [
+     {
+      "n": "Snow",
+      "h": "#ffffff"
+     },
      {
       "n": "Red",
       "h": "#d62828"
@@ -18,13 +29,6 @@
       "h": "#2d8a4e"
      }
     ],
-    "q": "Besides Rudolph, how many reindeer pull Santa's sleigh? Type the number.",
-    "a": "EIGHT|8",
-    "hint": "The famous poem names them: Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner and Blitzen."
-   },
-   {
-    "kind": "brush",
-    "label": "Thick brushes",
     "sizes": [
      10,
      18
@@ -34,19 +38,46 @@
     "hint": "It starts with O."
    },
    {
-    "kind": "guide",
-    "label": "Guide outline",
+    "kind": "stamp",
+    "label": "Festive stamps",
+    "stamps": [
+     "🎄",
+     "⭐",
+     "🔔",
+     "🕯️",
+     "🍬",
+     "❤️"
+    ],
     "q": "Santa slides down the ____ to deliver presents. One word.",
     "a": "CHIMNEY",
     "hint": "It is part of the roof."
    },
    {
+    "kind": "stamp",
+    "label": "Christmas decor & gifts",
+    "stamps": [
+     "🎁",
+     "🧦",
+     "🍪",
+     "🧣",
+     "🥛",
+     "🎀"
+    ],
+    "q": "I am made of snow, with a carrot nose and coal eyes. What am I?",
+    "a": "SNOWMAN|ASNOWMAN",
+    "hint": "Frosty is one."
+   },
+   {
     "kind": "color",
-    "label": "Gold, blue, brown and snow paint",
+    "label": "Gold, silver & jewel paints + fine pen",
     "colors": [
      {
       "n": "Gold",
       "h": "#f2b705"
+     },
+     {
+      "n": "Silver",
+      "h": "#b9c4d0"
      },
      {
       "n": "Blue",
@@ -57,24 +88,16 @@
       "h": "#7a4b2a"
      },
      {
-      "n": "Snow",
-      "h": "#ffffff"
+      "n": "Candy pink",
+      "h": "#e75a8a"
+     },
+     {
+      "n": "Teal",
+      "h": "#1b998b"
      }
     ],
-    "q": "I am made of snow, with a carrot nose and coal eyes. What am I?",
-    "a": "SNOWMAN|ASNOWMAN",
-    "hint": "Frosty is one."
-   },
-   {
-    "kind": "stamp",
-    "label": "Festive stamps",
-    "stamps": [
-     "🎄",
-     "⭐",
-     "🎁",
-     "🔔",
-     "🍬",
-     "🕯️"
+    "sizes": [
+     2
     ],
     "q": "In the song, how many days of Christmas are there? Type the number.",
     "a": "TWELVE|12",
@@ -82,14 +105,14 @@
    },
    {
     "kind": "stamp",
-    "label": "Bonus stamps",
+    "label": "Magic dust & Santa’s friends",
     "stamps": [
+     "✨",
      "❄️",
-     "🧦",
+     "🌟",
      "🎅",
      "🦌",
-     "🍪",
-     "🧣"
+     "⛄"
     ],
     "q": "What colour are Santa's boots, traditionally?",
     "a": "BLACK",
@@ -104,9 +127,20 @@
   "points": 5,
   "items": [
    {
+    "kind": "guide",
+    "label": "Guide outline",
+    "q": "Finish the song: Jingle ____, jingle all the way.",
+    "a": "BELLS",
+    "hint": "It rings."
+   },
+   {
     "kind": "color",
-    "label": "Red and green paint",
+    "label": "Snow paint, red & green + thick brushes",
     "colors": [
+     {
+      "n": "Snow",
+      "h": "#ffffff"
+     },
      {
       "n": "Red",
       "h": "#d62828"
@@ -116,13 +150,6 @@
       "h": "#2d8a4e"
      }
     ],
-    "q": "Finish the song: Jingle ____, jingle all the way.",
-    "a": "BELLS",
-    "hint": "It rings."
-   },
-   {
-    "kind": "brush",
-    "label": "Thick brushes",
     "sizes": [
      10,
      18
@@ -132,19 +159,46 @@
     "hint": "It starts with P."
    },
    {
-    "kind": "guide",
-    "label": "Guide outline",
+    "kind": "stamp",
+    "label": "Festive stamps",
+    "stamps": [
+     "🎄",
+     "⭐",
+     "🔔",
+     "🕯️",
+     "🍬",
+     "❤️"
+    ],
     "q": "What do elves make in Santa's workshop? One word, plural.",
     "a": "TOYS|PRESENTS|GIFTS",
     "hint": "Children play with them."
    },
    {
+    "kind": "stamp",
+    "label": "Christmas decor & gifts",
+    "stamps": [
+     "🎁",
+     "🧦",
+     "🍪",
+     "🧣",
+     "🥛",
+     "🎀"
+    ],
+    "q": "Each letter was moved one step forward. Move each letter back one step: TOPXGMBLF",
+    "a": "SNOWFLAKE",
+    "hint": "T becomes S."
+   },
+   {
     "kind": "color",
-    "label": "Gold, blue, brown and snow paint",
+    "label": "Gold, silver & jewel paints + fine pen",
     "colors": [
      {
       "n": "Gold",
       "h": "#f2b705"
+     },
+     {
+      "n": "Silver",
+      "h": "#b9c4d0"
      },
      {
       "n": "Blue",
@@ -155,24 +209,16 @@
       "h": "#7a4b2a"
      },
      {
-      "n": "Snow",
-      "h": "#ffffff"
+      "n": "Candy pink",
+      "h": "#e75a8a"
+     },
+     {
+      "n": "Teal",
+      "h": "#1b998b"
      }
     ],
-    "q": "Each letter was moved one step forward. Move each letter back one step: TOPXGMBLF",
-    "a": "SNOWFLAKE",
-    "hint": "T becomes S."
-   },
-   {
-    "kind": "stamp",
-    "label": "Festive stamps",
-    "stamps": [
-     "⛄",
-     "❄️",
-     "🎩",
-     "🥕",
-     "🧣",
-     "🧤"
+    "sizes": [
+     2
     ],
     "q": "How many arms does a snowflake have? Type the number.",
     "a": "SIX|6",
@@ -180,14 +226,14 @@
    },
    {
     "kind": "stamp",
-    "label": "Bonus stamps",
+    "label": "Magic dust & Santa’s friends",
     "stamps": [
-     "⭐",
-     "🎁",
-     "🔔",
-     "🎄",
-     "🍪",
-     "🦌"
+     "✨",
+     "❄️",
+     "🌟",
+     "🎅",
+     "🦌",
+     "⛄"
     ],
     "q": "What is the name of the Grinch's dog?",
     "a": "MAX",
@@ -202,9 +248,20 @@
   "points": 5,
   "items": [
    {
+    "kind": "guide",
+    "label": "Guide outline",
+    "q": "Which reindeer has a red nose?",
+    "a": "RUDOLPH|RUDOLPHTHEREDNOSEDREINDEER",
+    "hint": "Rudolph."
+   },
+   {
     "kind": "color",
-    "label": "Red and green paint",
+    "label": "Snow paint, red & green + thick brushes",
     "colors": [
+     {
+      "n": "Snow",
+      "h": "#ffffff"
+     },
      {
       "n": "Red",
       "h": "#d62828"
@@ -214,13 +271,6 @@
       "h": "#2d8a4e"
      }
     ],
-    "q": "Which reindeer has a red nose?",
-    "a": "RUDOLPH|RUDOLPHTHEREDNOSEDREINDEER",
-    "hint": "Rudolph."
-   },
-   {
-    "kind": "brush",
-    "label": "Thick brushes",
     "sizes": [
      10,
      18
@@ -230,19 +280,46 @@
     "hint": "3 times 4."
    },
    {
-    "kind": "guide",
-    "label": "Guide outline",
+    "kind": "stamp",
+    "label": "Festive stamps",
+    "stamps": [
+     "🎄",
+     "⭐",
+     "🔔",
+     "🕯️",
+     "🍬",
+     "❤️"
+    ],
     "q": "Which of the eight reindeer comes first alphabetically? Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen.",
     "a": "BLITZEN",
     "hint": "Starts with B."
    },
    {
+    "kind": "stamp",
+    "label": "Christmas decor & gifts",
+    "stamps": [
+     "🎁",
+     "🧦",
+     "🍪",
+     "🧣",
+     "🥛",
+     "🎀"
+    ],
+    "q": "I am a green plant and people kiss under me at Christmas. What am I?",
+    "a": "MISTLETOE",
+    "hint": "Starts with M."
+   },
+   {
     "kind": "color",
-    "label": "Gold, blue, brown and snow paint",
+    "label": "Gold, silver & jewel paints + fine pen",
     "colors": [
      {
       "n": "Gold",
       "h": "#f2b705"
+     },
+     {
+      "n": "Silver",
+      "h": "#b9c4d0"
      },
      {
       "n": "Blue",
@@ -253,24 +330,16 @@
       "h": "#7a4b2a"
      },
      {
-      "n": "Snow",
-      "h": "#ffffff"
+      "n": "Candy pink",
+      "h": "#e75a8a"
+     },
+     {
+      "n": "Teal",
+      "h": "#1b998b"
      }
     ],
-    "q": "I am a green plant and people kiss under me at Christmas. What am I?",
-    "a": "MISTLETOE",
-    "hint": "Starts with M."
-   },
-   {
-    "kind": "stamp",
-    "label": "Festive stamps",
-    "stamps": [
-     "🛷",
-     "🦌",
-     "🎁",
-     "⭐",
-     "🌙",
-     "☁️"
+    "sizes": [
+     2
     ],
     "q": "Unscramble this word for something hung by the fireplace: KCINTSGO",
     "a": "STOCKING",
@@ -278,14 +347,14 @@
    },
    {
     "kind": "stamp",
-    "label": "Bonus stamps",
+    "label": "Magic dust & Santa’s friends",
     "stamps": [
-     "🎅",
-     "🔔",
+     "✨",
      "❄️",
-     "🧦",
-     "🕯️",
-     "🍬"
+     "🌟",
+     "🎅",
+     "🦌",
+     "⛄"
     ],
     "q": "What white drink do people leave out for Santa with the cookies?",
     "a": "MILK",
@@ -300,9 +369,20 @@
   "points": 5,
   "items": [
    {
+    "kind": "guide",
+    "label": "Guide outline",
+    "q": "What colour is Rudolph's nose?",
+    "a": "RED",
+    "hint": "Shiny."
+   },
+   {
     "kind": "color",
-    "label": "Red and green paint",
+    "label": "Snow paint, red & green + thick brushes",
     "colors": [
+     {
+      "n": "Snow",
+      "h": "#ffffff"
+     },
      {
       "n": "Red",
       "h": "#d62828"
@@ -312,13 +392,6 @@
       "h": "#2d8a4e"
      }
     ],
-    "q": "What colour is Rudolph's nose?",
-    "a": "RED",
-    "hint": "Shiny."
-   },
-   {
-    "kind": "brush",
-    "label": "Thick brushes",
     "sizes": [
      10,
      18
@@ -328,19 +401,46 @@
     "hint": "Count slowly."
    },
    {
-    "kind": "guide",
-    "label": "Guide outline",
+    "kind": "stamp",
+    "label": "Festive stamps",
+    "stamps": [
+     "🎄",
+     "⭐",
+     "🔔",
+     "🕯️",
+     "🍬",
+     "❤️"
+    ],
     "q": "Santa lives at the ____ Pole.",
     "a": "NORTH",
     "hint": "Not south."
    },
    {
+    "kind": "stamp",
+    "label": "Christmas decor & gifts",
+    "stamps": [
+     "🎁",
+     "🧦",
+     "🍪",
+     "🧣",
+     "🥛",
+     "🎀"
+    ],
+    "q": "Decode this Morse code: ... -. --- .--  (S is ... , N is -. , O is --- , W is .--)",
+    "a": "SNOW",
+    "hint": "Four letters."
+   },
+   {
     "kind": "color",
-    "label": "Gold, blue, brown and snow paint",
+    "label": "Gold, silver & jewel paints + fine pen",
     "colors": [
      {
       "n": "Gold",
       "h": "#f2b705"
+     },
+     {
+      "n": "Silver",
+      "h": "#b9c4d0"
      },
      {
       "n": "Blue",
@@ -351,24 +451,16 @@
       "h": "#7a4b2a"
      },
      {
-      "n": "Snow",
-      "h": "#ffffff"
+      "n": "Candy pink",
+      "h": "#e75a8a"
+     },
+     {
+      "n": "Teal",
+      "h": "#1b998b"
      }
     ],
-    "q": "Decode this Morse code: ... -. --- .--  (S is ... , N is -. , O is --- , W is .--)",
-    "a": "SNOW",
-    "hint": "Four letters."
-   },
-   {
-    "kind": "stamp",
-    "label": "Festive stamps",
-    "stamps": [
-     "🦌",
-     "🔴",
-     "⭐",
-     "❄️",
-     "🌙",
-     "🎁"
+    "sizes": [
+     2
     ],
     "q": "Which movie is about a boy named Kevin who is left behind at Christmas? Three words.",
     "a": "HOMEALONE|HOMEALONE2",
@@ -376,14 +468,14 @@
    },
    {
     "kind": "stamp",
-    "label": "Bonus stamps",
+    "label": "Magic dust & Santa’s friends",
     "stamps": [
+     "✨",
+     "❄️",
+     "🌟",
      "🎅",
-     "🔔",
-     "🍪",
-     "🧣",
-     "🎄",
-     "🕯️"
+     "🦌",
+     "⛄"
     ],
     "q": "In The Grinch, what is the name of the town? One word.",
     "a": "WHOVILLE",
@@ -398,9 +490,20 @@
   "points": 5,
   "items": [
    {
+    "kind": "guide",
+    "label": "Guide outline",
+    "q": "What do you tie on top of a present to make it pretty? One word.",
+    "a": "RIBBON|BOW",
+    "hint": "It is also tied in hair."
+   },
+   {
     "kind": "color",
-    "label": "Red and green paint",
+    "label": "Snow paint, red & green + thick brushes",
     "colors": [
+     {
+      "n": "Snow",
+      "h": "#ffffff"
+     },
      {
       "n": "Red",
       "h": "#d62828"
@@ -410,13 +513,6 @@
       "h": "#2d8a4e"
      }
     ],
-    "q": "What do you tie on top of a present to make it pretty? One word.",
-    "a": "RIBBON|BOW",
-    "hint": "It is also tied in hair."
-   },
-   {
-    "kind": "brush",
-    "label": "Thick brushes",
     "sizes": [
      10,
      18
@@ -426,19 +522,46 @@
     "hint": "12 plus 11."
    },
    {
-    "kind": "guide",
-    "label": "Guide outline",
+    "kind": "stamp",
+    "label": "Festive stamps",
+    "stamps": [
+     "🎄",
+     "⭐",
+     "🔔",
+     "🕯️",
+     "🍬",
+     "❤️"
+    ],
     "q": "Unscramble this word for something that burns on a table: DNLECA",
     "a": "CANDLE",
     "hint": "Starts with C."
    },
    {
+    "kind": "stamp",
+    "label": "Christmas decor & gifts",
+    "stamps": [
+     "🎁",
+     "🧦",
+     "🍪",
+     "🧣",
+     "🥛",
+     "🎀"
+    ],
+    "q": "Each letter was moved one step forward. Move each letter back one step: HJGU",
+    "a": "GIFT",
+    "hint": "H becomes G."
+   },
+   {
     "kind": "color",
-    "label": "Gold, blue, brown and snow paint",
+    "label": "Gold, silver & jewel paints + fine pen",
     "colors": [
      {
       "n": "Gold",
       "h": "#f2b705"
+     },
+     {
+      "n": "Silver",
+      "h": "#b9c4d0"
      },
      {
       "n": "Blue",
@@ -449,24 +572,16 @@
       "h": "#7a4b2a"
      },
      {
-      "n": "Snow",
-      "h": "#ffffff"
+      "n": "Candy pink",
+      "h": "#e75a8a"
+     },
+     {
+      "n": "Teal",
+      "h": "#1b998b"
      }
     ],
-    "q": "Each letter was moved one step forward. Move each letter back one step: HJGU",
-    "a": "GIFT",
-    "hint": "H becomes G."
-   },
-   {
-    "kind": "stamp",
-    "label": "Festive stamps",
-    "stamps": [
-     "🎁",
-     "🎀",
-     "✨",
-     "🔔",
-     "⭐",
-     "🍬"
+    "sizes": [
+     2
     ],
     "q": "Christmas Day is on December what? Type the number.",
     "a": "TWENTYFIVE|25",
@@ -474,14 +589,14 @@
    },
    {
     "kind": "stamp",
-    "label": "Bonus stamps",
+    "label": "Magic dust & Santa’s friends",
     "stamps": [
+     "✨",
      "❄️",
-     "🎄",
-     "🧦",
+     "🌟",
      "🎅",
-     "🍪",
-     "🦌"
+     "🦌",
+     "⛄"
     ],
     "q": "In the UK, the day after Christmas is called ____ Day.",
     "a": "BOXING",
@@ -496,9 +611,20 @@
   "points": 10,
   "items": [
    {
+    "kind": "guide",
+    "label": "Guide outline",
+    "q": "Santa's small helpers who make the toys are called what? One word, plural.",
+    "a": "ELVES|ELF",
+    "hint": "They have pointy ears."
+   },
+   {
     "kind": "color",
-    "label": "Red and green paint",
+    "label": "Snow paint, red & green + thick brushes",
     "colors": [
+     {
+      "n": "Snow",
+      "h": "#ffffff"
+     },
      {
       "n": "Red",
       "h": "#d62828"
@@ -508,13 +634,6 @@
       "h": "#2d8a4e"
      }
     ],
-    "q": "Santa's small helpers who make the toys are called what? One word, plural.",
-    "a": "ELVES|ELF",
-    "hint": "They have pointy ears."
-   },
-   {
-    "kind": "brush",
-    "label": "Thick brushes",
     "sizes": [
      10,
      18
@@ -524,19 +643,46 @@
     "hint": "Starts with W."
    },
    {
-    "kind": "guide",
-    "label": "Guide outline",
+    "kind": "stamp",
+    "label": "Festive stamps",
+    "stamps": [
+     "🎄",
+     "⭐",
+     "🔔",
+     "🕯️",
+     "🍬",
+     "❤️"
+    ],
     "q": "Santa checks his list: naughty or ____ ?",
     "a": "NICE",
     "hint": "Four letters."
    },
    {
+    "kind": "stamp",
+    "label": "Christmas decor & gifts",
+    "stamps": [
+     "🎁",
+     "🧦",
+     "🍪",
+     "🧣",
+     "🥛",
+     "🎀"
+    ],
+    "q": "Solve: (8 x 7) minus 6. Type the number.",
+    "a": "FIFTY|50",
+    "hint": "56 minus 6."
+   },
+   {
     "kind": "color",
-    "label": "Gold, blue, brown and snow paint",
+    "label": "Gold, silver & jewel paints + fine pen",
     "colors": [
      {
       "n": "Gold",
       "h": "#f2b705"
+     },
+     {
+      "n": "Silver",
+      "h": "#b9c4d0"
      },
      {
       "n": "Blue",
@@ -547,24 +693,16 @@
       "h": "#7a4b2a"
      },
      {
-      "n": "Snow",
-      "h": "#ffffff"
+      "n": "Candy pink",
+      "h": "#e75a8a"
+     },
+     {
+      "n": "Teal",
+      "h": "#1b998b"
      }
     ],
-    "q": "Solve: (8 x 7) minus 6. Type the number.",
-    "a": "FIFTY|50",
-    "hint": "56 minus 6."
-   },
-   {
-    "kind": "stamp",
-    "label": "Festive stamps",
-    "stamps": [
-     "🎅",
-     "🧝",
-     "🎁",
-     "🔨",
-     "🧸",
-     "🚂"
+    "sizes": [
+     2
     ],
     "q": "What is Santa's wife called? Mrs. ____",
     "a": "CLAUS|MRSCLAUS",
@@ -572,14 +710,14 @@
    },
    {
     "kind": "stamp",
-    "label": "Bonus stamps",
+    "label": "Magic dust & Santa’s friends",
     "stamps": [
-     "⭐",
-     "🔔",
-     "🎄",
+     "✨",
      "❄️",
-     "🕯️",
-     "🍬"
+     "🌟",
+     "🎅",
+     "🦌",
+     "⛄"
     ],
     "q": "Finish the laugh: Ho Ho ____ !",
     "a": "HO",
