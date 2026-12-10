@@ -1,7 +1,7 @@
-﻿'use client';
+'use client';
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {W,H,paint,type Stroke,type Data,type Pt} from '../lib/draw';
-import {prop,PROPS,startBed} from '../lib/sfx';
+import {prop} from '../lib/sfx';
 import {musicInit,isMuted,setDuck,toggleMute} from '../lib/music';
 function MusicBtn({host,duck}:{host:boolean,duck:boolean}){const [m,setM]=useState(true);useEffect(()=>{musicInit(!host);setM(isMuted())},[host]);useEffect(()=>{setDuck(duck)},[duck]);return <button className="musicBtn" onClick={()=>setM(toggleMute())} aria-label="Toggle background music" title="Background music">{m?'🔇 Music off':'🎵 Music on'}</button>}
 type Kit={colors:string[];sizes:number[];stamps:string[];guide:boolean};
@@ -17,7 +17,6 @@ type Game={role:'host'|'player';name:string;team:number;serverNow:string;
  votes:{counts:{team:number;n:number}[]|null;mine:number|null}};
 type Tool={mode:'pen'|'stamp';color:string;size:number;stamp:string;stampSize:number};
 const NAMES=['Ms Ivy','Ericka','Ms Joyce','Skylar','Fayne','Ms Nat','Sir Lyndon','Gabe','Alliah','Yesenia','Rachel','Ms Jessel','Sir Joe','Ms Carissa','Ms Cassandra','Melvin','Annalyn','Lyka','Amber'];
-const WELCOME="Ho ho ho! Welcome, merry makers, to Santa's Workshop Rush! Six rounds of festive fast drawing await. Each team shares one canvas, but your toolbox starts almost empty. Answer Santa's questions to unlock new colors, brushes, stamps and guides for your whole team. When the timer ends, everyone votes for their favorite drawing, but never for your own team. The two best drawings earn points, and the final round is worth double. Only the Game Master starts each round. Now grab your device, work together, and make Santa proud!";
 const fmt=(s:number)=>`${Math.floor(s/60).toString().padStart(2,'0')}:${(s%60).toString().padStart(2,'0')}`;
 const post=async(url:string,body:unknown)=>{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.error);return d};
 
@@ -51,7 +50,6 @@ function Preview({team,rnd,on,ms,title,badge,footer}:{team:number;rnd:number;on:
  const s=useStrokes(team,rnd,on,ms);
  return <div className={`preview t${team}`}><div className="pvHead"><b>{title}</b>{badge}</div><Board list={s.list} ver={s.ver} guide={null} canDraw={false}/>{footer}</div>;
 }
-function Props(){return <div className="props"><span>Festive sounds</span>{PROPS.map(([k,l])=><button key={k} onClick={()=>prop(k)}>{l}</button>)}</div>}
 
 function DrawScreen({game,remaining,refresh}:{game:Game;remaining:number;refresh:()=>void}){
  const my=game.my!,rnd=game.state.rnd,open=game.state.phase==='drawing'&&remaining>0;
@@ -89,18 +87,14 @@ function DrawScreen({game,remaining,refresh}:{game:Game;remaining:number;refresh
 }
 
 export default function Home(){
- const [game,setGame]=useState<Game|null>(null),[role,setRole]=useState<'host'|'player'>('player'),[name,setName]=useState(''),[pin,setPin]=useState(''),[pwd,setPwd]=useState(''),[err,setErr]=useState(''),[busy,setBusy]=useState(false),[now,setNow]=useState(Date.now()),[playing,setPlaying]=useState(false),[pickA,setPickA]=useState(0),[pickB,setPickB]=useState(0);
- const skew=useRef(0),stopBed=useRef<(()=>void)|null>(null),speechId=useRef(0);
+ const [game,setGame]=useState<Game|null>(null),[role,setRole]=useState<'host'|'player'>('player'),[name,setName]=useState(''),[pin,setPin]=useState(''),[pwd,setPwd]=useState(''),[err,setErr]=useState(''),[busy,setBusy]=useState(false),[now,setNow]=useState(Date.now()),[pickA,setPickA]=useState(0),[pickB,setPickB]=useState(0);
+ const skew=useRef(0);
  const refresh=useCallback(async()=>{try{const r=await fetch('/api/state',{cache:'no-store'});if(r.status===401){setGame(null);return}if(r.ok){const d=await r.json();skew.current=Date.parse(d.serverNow)-Date.now();setGame(d)}}catch{}},[]);
  useEffect(()=>{refresh();const p=setInterval(refresh,1600),c=setInterval(()=>setNow(Date.now()),250);return()=>{clearInterval(p);clearInterval(c)}},[refresh]);
  async function login(e:React.FormEvent){e.preventDefault();setBusy(true);setErr('');try{await post('/api/auth',role==='host'?{role,password:pwd}:{role,name,pin});await refresh()}catch(er){setErr((er as Error).message)}finally{setBusy(false)}}
  async function act(action:string,extra?:object){setBusy(true);setErr('');try{await post('/api/host',{action,...extra});await refresh()}catch(er){setErr((er as Error).message)}finally{setBusy(false)}}
- async function logout(){stopIntro();await fetch('/api/auth',{method:'DELETE'});setGame(null)}
- function stopIntro(){speechId.current++;try{window.speechSynthesis?.cancel()}catch{}stopBed.current?.();stopBed.current=null;setPlaying(false)}
- function startIntro(){stopIntro();setPlaying(true);stopBed.current=startBed();if(!('speechSynthesis'in window))return;const id=++speechId.current,x=new SpeechSynthesisUtterance(WELCOME);x.pitch=.7;x.rate=.9;x.onend=x.onerror=()=>{if(speechId.current===id)setTimeout(()=>{if(speechId.current===id)stopIntro()},2500)};window.speechSynthesis.speak(x)}
- useEffect(()=>()=>{speechId.current++;try{window.speechSynthesis?.cancel()}catch{}stopBed.current?.()},[]);
+ async function logout(){await fetch('/api/auth',{method:'DELETE'});setGame(null)}
  const phase=game?.state.phase||'intro',rnd=game?.state.rnd||0;
- useEffect(()=>{if(phase!=='intro')stopIntro()},[phase]);
  useEffect(()=>{setPickA(0);setPickB(0)},[rnd]);
  const remaining=game?.state.expires_at?Math.max(0,Math.ceil((new Date(game.state.expires_at).getTime()-(now+skew.current))/1000)):game?.state.round_seconds||300;
 
@@ -111,7 +105,7 @@ export default function Home(){
  const roundAwards=game.awards.filter(x=>x.rnd===rnd);
  const last=rnd===game.totalRounds-1;
 
- if(phase==='intro')return <div className="intro"><MusicBtn host={isHost} duck={playing}/>
+ if(phase==='intro')return <div className="intro"><MusicBtn host={isHost} duck={false}/>
   <div className="stars"/><div className="moon"/>
   <div className="lights">{[...Array(26)].map((_,i)=><i key={i} className={`bulb c${i%4}`}/>)}</div>
   {[...Array(46)].map((_,i)=>{const z=2+(i*5)%5;return <span key={i} className="flake" style={{left:`${(i*29)%100}%`,width:z,height:z,animationDuration:`${10+(i*5)%10}s`,animationDelay:`-${(i*3)%16}s`}}/>})}
@@ -134,12 +128,12 @@ export default function Home(){
    <div className="eyebrow">The North Pole presents</div>
    <h1 className="title"><span className="script">Santa's Workshop</span><span className="rush">RUSH</span></h1><div className="orn">&#10022;</div>
    <p className="tagline">Answer. Unlock. Draw. Six rounds of snowy-night fast drawing for the whole team.</p>
-   {isHost?<><div className="buttonRow introBtns"><button className={playing?'stopBtn':''} onClick={playing?stopIntro:startIntro}>{playing?'■ Stop Welcome':'▶ Play Christmas Welcome'}</button><button className="primary" disabled={busy} onClick={()=>{stopIntro();act('start')}}>Begin game</button></div><Props/></>
+   {isHost?<><div className="buttonRow introBtns"><button className="primary" disabled={busy} onClick={()=>act('start')}>Begin game</button></div></>
     :<p className="waitIntro">The Game Master will open the workshop soon&hellip;</p>}
    {err&&<p className="error">{err}</p>}
   </div></div>;
 
- return <div className="shell"><MusicBtn host={isHost} duck={playing}/>
+ return <div className="shell"><div className="snowFoot"/><MusicBtn host={isHost} duck={false}/>
   <header><div><div className="brand">🎄 SANTA'S WORKSHOP RUSH</div><span className="muted">{isHost?'GAME MASTER':'PARTICIPANT'} · {game.name}{myTeam?` · Team ${myTeam}`:''}</span></div>
    <div className="headRight"><strong>ROUND {rnd+1} / {game.totalRounds}</strong><strong className="timer">{phase==='drawing'?fmt(remaining):'--:--'}</strong><button onClick={logout}>Exit</button></div></header>
   <div className="leaderboard">{game.scores.map(s=><div key={s.team} className={`team t${s.team}${s.team===myTeam?' mine':''}`}><span>TEAM {s.team}{s.team===myTeam?' (you)':''}</span><b>{s.points} pts</b></div>)}</div>
@@ -151,7 +145,7 @@ export default function Home(){
    {phase==='results'&&!game.state.awarded&&<><label>1st</label><select value={a} onChange={e=>setPickA(Number(e.target.value))}>{[1,2,3].map(t=><option key={t} value={t}>Team {t}</option>)}</select><label>2nd</label><select value={b} onChange={e=>setPickB(Number(e.target.value))}>{[1,2,3].map(t=><option key={t} value={t}>Team {t}</option>)}</select><button className="primary" disabled={busy||a===b} onClick={()=>act('award',{first:a,second:b})}>Award {game.round.points} points each</button>{tie&&<span className="warn">Tie for 2nd place: choose who earns the points.</span>}</>}
    {phase==='results'&&game.state.awarded&&<button className="primary" disabled={busy} onClick={()=>act(last?'end':'next')}>{last?'Finish game':'Next round'}</button>}
    {phase==='ready'&&<span className="muted">Next up: {game.round.name}</span>}
-  </div><Props/><button className="danger" onClick={()=>{if(confirm('Reset the ENTIRE game and erase ALL scores, drawings and votes?'))act('reset')}}>Reset game</button></div>}
+  </div><button className="danger" onClick={()=>{if(confirm('Reset the ENTIRE game and erase ALL scores, drawings and votes?'))act('reset')}}>Reset game</button></div>}
   {err&&<p className="error">{err}</p>}
 
   {phase==='ready'&&<section className="card readyCard"><div className="eyebrow">ROUND {rnd+1} OF {game.totalRounds}{last?' · DOUBLE POINTS':''}</div><h1>{game.round.name}</h1><p className="story">{game.round.prompt}</p>
@@ -175,6 +169,9 @@ export default function Home(){
   <footer>One Game Master runs every round · Shared team canvas · Votes decide the winners · Santa's Workshop Rush</footer>
  </div>;
 }
+
+
+
 
 
 
