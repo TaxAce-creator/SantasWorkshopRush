@@ -1,4 +1,4 @@
-﻿// Background Christmas music: plays /music/christmas.mp3 on loop; if that file is missing, plays a built-in "Jingle Bells" instead.
+// Background Christmas music: plays /music/christmas.mp3 on loop; if that file is missing, plays a built-in "Jingle Bells" instead.
 let a:HTMLAudioElement|null=null,muted=false,duck=false,ctx:AudioContext|null=null,g:GainNode|null=null,synth=false,started=false,timer:ReturnType<typeof setTimeout>|undefined;
 const vol=()=>muted?0:duck?.05:.22;
 const N:Record<string,number>={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99};
