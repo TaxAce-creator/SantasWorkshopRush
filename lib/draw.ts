@@ -30,8 +30,40 @@ function paintGuide(ctx:CanvasRenderingContext2D,key:string){
   ctx.stroke()}
  ctx.restore();
 }
-export function paint(ctx:CanvasRenderingContext2D,strokes:Stroke[],guide:string|null,live?:Data|null){
- ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);
+function bauble(c:CanvasRenderingContext2D,x:number,y:number,r:number,col:string,top:number){c.strokeStyle='#b9a37a';c.lineWidth=1.5;c.beginPath();c.moveTo(x,top);c.lineTo(x,y-r);c.stroke();c.fillStyle='#d9b45e';c.fillRect(x-4,y-r-5,8,6);c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.fillStyle='#ffffffaa';c.beginPath();c.ellipse(x-r*.35,y-r*.35,r*.22,r*.14,-.7,0,7);c.fill()}
+function star(c:CanvasRenderingContext2D,x:number,y:number,r:number,col:string){c.fillStyle=col;c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;c.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}c.closePath();c.fill()}
+function flake(c:CanvasRenderingContext2D,x:number,y:number,r:number){c.beginPath();for(let i=0;i<3;i++){const a=i*Math.PI/3;c.moveTo(x+Math.cos(a)*r,y+Math.sin(a)*r);c.lineTo(x-Math.cos(a)*r,y-Math.sin(a)*r)}c.stroke()}
+function holly(c:CanvasRenderingContext2D,x:number,y:number,s:number){c.fillStyle='#2f8f5b';for(const a of[-.6,.6,0]){c.save();c.translate(x,y);c.rotate(a-Math.PI/2);c.beginPath();c.ellipse(s,0,s,s*.38,0,0,7);c.fill();c.restore()}c.fillStyle='#c8283c';for(const[dx,dy]of[[-4,2],[4,2],[0,-4]]){c.beginPath();c.arc(x+dx*s/6,y+dy*s/6,s*.2,0,7);c.fill()}}
+function bow(c:CanvasRenderingContext2D,x:number,y:number,s:number,col:string){c.fillStyle=col;for(const k of[-1,1]){c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+k*s,y-s*.9,x+k*s*1.2,y);c.quadraticCurveTo(x+k*s,y+s*.9,x,y);c.fill()}c.beginPath();c.arc(x,y,s*.22,0,7);c.fill()}
+const BULB=['#d94a5a','#e2b53f','#3f9d6b','#4a7fd0'];
+export function scene(c:CanvasRenderingContext2D,rnd:number){
+ c.save();c.globalAlpha=.55;
+ // snowy ground + hills
+ c.fillStyle='#e9f1f9';c.beginPath();c.moveTo(0,545);c.quadraticCurveTo(220,505,460,538);c.quadraticCurveTo(700,566,900,520);c.lineTo(900,600);c.lineTo(0,600);c.fill();
+ c.fillStyle='#ffffff';c.beginPath();c.moveTo(0,575);c.quadraticCurveTo(300,545,600,578);c.quadraticCurveTo(780,592,900,570);c.lineTo(900,600);c.lineTo(0,600);c.fill();
+ // faint snowflakes
+ c.strokeStyle='#9fb6d3';c.lineWidth=1.4;for(let i=0;i<22;i++)flake(c,(i*173+40)%880+10,((i*97)%360)+90,5+(i%3)*2);
+ // garland swags with bulbs
+ c.lineCap='round';for(let s=0;s<3;s++){const x0=s*300,x1=x0+300;c.strokeStyle='#2f7f55';c.lineWidth=9;c.beginPath();c.moveTo(x0,6);c.quadraticCurveTo((x0+x1)/2,70,x1,6);c.stroke();c.strokeStyle='#58b383';c.lineWidth=3;c.setLineDash([2,9]);c.beginPath();c.moveTo(x0,6);c.quadraticCurveTo((x0+x1)/2,70,x1,6);c.stroke();c.setLineDash([]);
+  for(let i=1;i<6;i++){const t=i/6,x=(1-t)*(1-t)*x0+2*t*(1-t)*((x0+x1)/2)+t*t*x1,y=(1-t)*(1-t)*6+2*t*(1-t)*70+t*t*6;c.fillStyle=BULB[(i+s)%4];c.beginPath();c.arc(x,y+7,6,0,7);c.fill()}}
+ // corner holly
+ holly(c,38,128,22);holly(c,862,128,22);
+ // round-specific hanging decor
+ const sets:[number,number,number,string][][]=[
+  [[110,170,26,'#d94a5a'],[210,215,22,'#e2b53f'],[320,185,28,'#4a7fd0'],[450,225,24,'#d94a5a'],[580,190,27,'#3f9d6b'],[690,220,23,'#e2b53f'],[790,175,26,'#d94a5a']],
+  [[130,190,22,'#bfe0f5'],[260,230,25,'#ffffff'],[400,180,22,'#bfe0f5'],[540,235,24,'#ffffff'],[670,190,26,'#bfe0f5'],[790,225,22,'#ffffff']],
+  [[120,200,20,'#e2b53f'],[250,175,26,'#4a7fd0'],[390,230,22,'#e2b53f'],[520,185,27,'#d94a5a'],[650,225,21,'#e2b53f'],[780,190,25,'#4a7fd0']],
+  [[110,185,26,'#c8283c'],[240,225,22,'#3f9d6b'],[370,185,26,'#c8283c'],[500,230,22,'#e2b53f'],[630,190,26,'#c8283c'],[760,225,22,'#3f9d6b']],
+  [[120,215,22,'#9a6ad0'],[250,185,26,'#d94a5a'],[390,230,22,'#e2b53f'],[520,190,27,'#3f9d6b'],[660,225,22,'#9a6ad0'],[790,190,25,'#d94a5a']],
+  [[110,180,25,'#d94a5a'],[230,225,22,'#e2b53f'],[360,185,27,'#3f9d6b'],[490,230,22,'#4a7fd0'],[620,190,27,'#d94a5a'],[750,228,23,'#e2b53f'],[840,185,20,'#3f9d6b']]];
+ const mode=Math.max(0,Math.min(5,rnd));
+ sets[mode].forEach(([x,y,r,col],i)=>{const top=40+Math.round(18*Math.sin(x/95));if(mode===1&&i%2){c.strokeStyle='#b9a37a';c.lineWidth=1.5;c.beginPath();c.moveTo(x,top);c.lineTo(x,y-r);c.stroke();c.strokeStyle='#9fb6d3';c.lineWidth=2.5;flake(c,x,y,r)}else if(mode===2&&i%2){c.strokeStyle='#b9a37a';c.lineWidth=1.5;c.beginPath();c.moveTo(x,top);c.lineTo(x,y-r);c.stroke();star(c,x,y,r+4,'#e2b53f')}else bauble(c,x,y,r,col,top)});
+ if(mode===0||mode===5)for(const[x,y]of[[70,470],[830,470]]){c.fillStyle='#0f5d3f';c.beginPath();c.moveTo(x-34,y+60);c.lineTo(x,y-60);c.lineTo(x+34,y+60);c.fill();star(c,x,y-64,10,'#e2b53f')}
+ if(mode===4){bow(c,450,555,34,'#d94a5a');bow(c,80,520,22,'#e2b53f');bow(c,820,520,22,'#e2b53f')}
+ if(mode===3)for(const[x,y]of[[70,480],[830,480]])star(c,x,y,22,'#e2b53f');
+ c.restore();
+}export function paint(ctx:CanvasRenderingContext2D,strokes:Stroke[],guide:string|null,live?:Data|null,rnd=0){
+ ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);scene(ctx,rnd);
  if(guide)paintGuide(ctx,guide);
  for(const s of [...strokes].sort((a,b)=>(a.id??Infinity)-(b.id??Infinity)))paintStroke(ctx,s.data);
  if(live)paintStroke(ctx,live);
