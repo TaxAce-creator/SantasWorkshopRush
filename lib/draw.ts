@@ -13,7 +13,7 @@ const GUIDES:Record<string,Shape[]>={
  sleigh:[poly([[210,300],[250,420],[640,420],[700,300]],true),poly([[210,300],[200,230],[300,230],[300,300]]),poly([[130,490],[720,490],[770,470],[780,430]]),poly([[260,420],[250,490]]),poly([[620,420],[630,490]]),circle(450,330,60),circle(540,340,48),circle(360,345,44)],
  reindeer:[circle(450,370,130),circle(450,455,30),circle(398,335,11),circle(502,335,11),poly([[375,265],[335,160],[285,115]]),poly([[350,185],[398,125]]),poly([[525,265],[565,160],[615,115]]),poly([[550,185],[502,125]]),circle(335,300,32),circle(565,300,32)],
  gift:[rect(250,270,400,260),rect(225,210,450,70),rect(430,210,40,320),poly([[450,210],[350,130],[400,95],[450,210]],true),poly([[450,210],[550,130],[500,95],[450,210]],true)],
- workshop:[rect(200,270,500,280),poly([[165,270],[450,100],[735,270]],true),rect(410,390,80,160),rect(235,320,110,90),rect(555,320,110,90),rect(600,130,48,100),poly([[300,100],[300,60],[400,60]])]
+ workshop:[rect(330,300,240,200),poly([[305,300],[450,190],[595,300]],true),rect(425,410,50,90),rect(350,330,55,50),rect(495,330,55,50),rect(515,215,30,55),rect(395,262,110,26),rect(70,380,130,110),poly([[55,380],[135,320],[215,380]],true),rect(115,430,35,60),rect(210,420,90,70),poly([[198,420],[255,375],[312,420]],true),rect(700,370,140,120),poly([[685,370],[770,305],[855,370]],true),rect(755,435,35,55),rect(590,430,80,60),poly([[580,430],[630,390],[680,430]],true),rect(745,215,50,90),poly([[735,215],[770,170],[805,215]],true),circle(770,245,14),circle(100,90,38),poly([[848,490],[872,415],[896,490]],true),circle(200,555,30),circle(200,510,22),poly([[0,500],[900,500]]),poly([[425,500],[330,590]]),poly([[475,500],[570,590]])]
 };
 export function paintStroke(ctx:CanvasRenderingContext2D,s:Data){
  if(s.t==='stamp'){ctx.font=`${s.s}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#000';ctx.fillText(s.e,s.x,s.y);return}
@@ -36,3 +36,4 @@ export function paint(ctx:CanvasRenderingContext2D,strokes:Stroke[],guide:string
  for(const s of [...strokes].sort((a,b)=>(a.id??Infinity)-(b.id??Infinity)))paintStroke(ctx,s.data);
  if(live)paintStroke(ctx,live);
 }
+
