@@ -1,728 +1,728 @@
 [
- {
-  "name": "Trim the Tree",
-  "prompt": "Draw a Christmas tree with decorations.",
-  "guide": "tree",
-  "points": 5,
-  "items": [
-   {
-    "kind": "guide",
-    "label": "Guide outline",
-    "q": "Besides Rudolph, how many reindeer pull Santa's sleigh? Type the number.",
-    "a": "EIGHT|8",
-    "hint": "The famous poem names them: Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner and Blitzen."
-   },
-   {
-    "kind": "color",
-    "label": "Snow paint, red & green + thick brushes",
-    "colors": [
-     {
-      "n": "Snow",
-      "h": "#ffffff"
-     },
-     {
-      "n": "Red",
-      "h": "#d62828"
-     },
-     {
-      "n": "Green",
-      "h": "#2d8a4e"
-     }
-    ],
-    "sizes": [
-     10,
-     18
-    ],
-    "q": "Unscramble this word for something you hang on a tree: RNAMOTEN",
-    "a": "ORNAMENT",
-    "hint": "It starts with O."
-   },
-   {
-    "kind": "stamp",
-    "label": "Festive stamps",
-    "stamps": [
-     "🎄",
-     "⭐",
-     "🔔",
-     "🕯️",
-     "🍬",
-     "❤️"
-    ],
-    "q": "Santa slides down the ____ to deliver presents. One word.",
-    "a": "CHIMNEY",
-    "hint": "It is part of the roof."
-   },
-   {
-    "kind": "stamp",
-    "label": "Christmas decor & gifts",
-    "stamps": [
-     "🎁",
-     "🧦",
-     "🍪",
-     "🧣",
-     "🥛",
-     "🎀"
-    ],
-    "q": "I am made of snow, with a carrot nose and coal eyes. What am I?",
-    "a": "SNOWMAN|ASNOWMAN",
-    "hint": "Frosty is one."
-   },
-   {
-    "kind": "color",
-    "label": "Gold, silver & jewel paints + fine pen",
-    "colors": [
-     {
-      "n": "Gold",
-      "h": "#f2b705"
-     },
-     {
-      "n": "Silver",
-      "h": "#b9c4d0"
-     },
-     {
-      "n": "Blue",
-      "h": "#2563eb"
-     },
-     {
-      "n": "Brown",
-      "h": "#7a4b2a"
-     },
-     {
-      "n": "Candy pink",
-      "h": "#e75a8a"
-     },
-     {
-      "n": "Teal",
-      "h": "#1b998b"
-     }
-    ],
-    "sizes": [
-     2
-    ],
-    "q": "In the song, how many days of Christmas are there? Type the number.",
-    "a": "TWELVE|12",
-    "hint": "The twelve days song."
-   },
-   {
-    "kind": "stamp",
-    "label": "Magic dust & Santa’s friends",
-    "stamps": [
-     "✨",
-     "❄️",
-     "🌟",
-     "🎅",
-     "🦌",
-     "⛄"
-    ],
-    "q": "What colour are Santa's boots, traditionally?",
-    "a": "BLACK",
-    "hint": "Not red."
-   }
-  ]
- },
- {
-  "name": "Build a Snowman",
-  "prompt": "Draw a snowman with a hat and a scarf.",
-  "guide": "snowman",
-  "points": 5,
-  "items": [
-   {
-    "kind": "guide",
-    "label": "Guide outline",
-    "q": "Finish the song: Jingle ____, jingle all the way.",
-    "a": "BELLS",
-    "hint": "It rings."
-   },
-   {
-    "kind": "color",
-    "label": "Snow paint, red & green + thick brushes",
-    "colors": [
-     {
-      "n": "Snow",
-      "h": "#ffffff"
-     },
-     {
-      "n": "Red",
-      "h": "#d62828"
-     },
-     {
-      "n": "Green",
-      "h": "#2d8a4e"
-     }
-    ],
-    "sizes": [
-     10,
-     18
-    ],
-    "q": "Unscramble this word for a gift: SENTPRE",
-    "a": "PRESENT",
-    "hint": "It starts with P."
-   },
-   {
-    "kind": "stamp",
-    "label": "Festive stamps",
-    "stamps": [
-     "🎄",
-     "⭐",
-     "🔔",
-     "🕯️",
-     "🍬",
-     "❤️"
-    ],
-    "q": "What do elves make in Santa's workshop? One word, plural.",
-    "a": "TOYS|PRESENTS|GIFTS",
-    "hint": "Children play with them."
-   },
-   {
-    "kind": "stamp",
-    "label": "Christmas decor & gifts",
-    "stamps": [
-     "🎁",
-     "🧦",
-     "🍪",
-     "🧣",
-     "🥛",
-     "🎀"
-    ],
-    "q": "Each letter was moved one step forward. Move each letter back one step: TOPXGMBLF",
-    "a": "SNOWFLAKE",
-    "hint": "T becomes S."
-   },
-   {
-    "kind": "color",
-    "label": "Gold, silver & jewel paints + fine pen",
-    "colors": [
-     {
-      "n": "Gold",
-      "h": "#f2b705"
-     },
-     {
-      "n": "Silver",
-      "h": "#b9c4d0"
-     },
-     {
-      "n": "Blue",
-      "h": "#2563eb"
-     },
-     {
-      "n": "Brown",
-      "h": "#7a4b2a"
-     },
-     {
-      "n": "Candy pink",
-      "h": "#e75a8a"
-     },
-     {
-      "n": "Teal",
-      "h": "#1b998b"
-     }
-    ],
-    "sizes": [
-     2
-    ],
-    "q": "How many arms does a snowflake have? Type the number.",
-    "a": "SIX|6",
-    "hint": "Hexagon."
-   },
-   {
-    "kind": "stamp",
-    "label": "Magic dust & Santa’s friends",
-    "stamps": [
-     "✨",
-     "❄️",
-     "🌟",
-     "🎅",
-     "🦌",
-     "⛄"
-    ],
-    "q": "What is the name of the Grinch's dog?",
-    "a": "MAX",
-    "hint": "Three letters."
-   }
-  ]
- },
- {
-  "name": "Santa's Sleigh",
-  "prompt": "Draw Santa's sleigh full of presents.",
-  "guide": "sleigh",
-  "points": 5,
-  "items": [
-   {
-    "kind": "guide",
-    "label": "Guide outline",
-    "q": "Which reindeer has a red nose?",
-    "a": "RUDOLPH|RUDOLPHTHEREDNOSEDREINDEER",
-    "hint": "Rudolph."
-   },
-   {
-    "kind": "color",
-    "label": "Snow paint, red & green + thick brushes",
-    "colors": [
-     {
-      "n": "Snow",
-      "h": "#ffffff"
-     },
-     {
-      "n": "Red",
-      "h": "#d62828"
-     },
-     {
-      "n": "Green",
-      "h": "#2d8a4e"
-     }
-    ],
-    "sizes": [
-     10,
-     18
-    ],
-    "q": "Santa leaves 3 gifts at each of 4 houses. How many gifts is that? Type the number.",
-    "a": "TWELVE|12",
-    "hint": "3 times 4."
-   },
-   {
-    "kind": "stamp",
-    "label": "Festive stamps",
-    "stamps": [
-     "🎄",
-     "⭐",
-     "🔔",
-     "🕯️",
-     "🍬",
-     "❤️"
-    ],
-    "q": "Which of the eight reindeer comes first alphabetically? Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen.",
-    "a": "BLITZEN",
-    "hint": "Starts with B."
-   },
-   {
-    "kind": "stamp",
-    "label": "Christmas decor & gifts",
-    "stamps": [
-     "🎁",
-     "🧦",
-     "🍪",
-     "🧣",
-     "🥛",
-     "🎀"
-    ],
-    "q": "I am a green plant and people kiss under me at Christmas. What am I?",
-    "a": "MISTLETOE",
-    "hint": "Starts with M."
-   },
-   {
-    "kind": "color",
-    "label": "Gold, silver & jewel paints + fine pen",
-    "colors": [
-     {
-      "n": "Gold",
-      "h": "#f2b705"
-     },
-     {
-      "n": "Silver",
-      "h": "#b9c4d0"
-     },
-     {
-      "n": "Blue",
-      "h": "#2563eb"
-     },
-     {
-      "n": "Brown",
-      "h": "#7a4b2a"
-     },
-     {
-      "n": "Candy pink",
-      "h": "#e75a8a"
-     },
-     {
-      "n": "Teal",
-      "h": "#1b998b"
-     }
-    ],
-    "sizes": [
-     2
-    ],
-    "q": "Unscramble this word for something hung by the fireplace: KCINTSGO",
-    "a": "STOCKING",
-    "hint": "It holds small gifts."
-   },
-   {
-    "kind": "stamp",
-    "label": "Magic dust & Santa’s friends",
-    "stamps": [
-     "✨",
-     "❄️",
-     "🌟",
-     "🎅",
-     "🦌",
-     "⛄"
-    ],
-    "q": "What white drink do people leave out for Santa with the cookies?",
-    "a": "MILK",
-    "hint": "From a cow."
-   }
-  ]
- },
- {
-  "name": "Rudolph the Reindeer",
-  "prompt": "Draw Rudolph the red-nosed reindeer.",
-  "guide": "reindeer",
-  "points": 5,
-  "items": [
-   {
-    "kind": "guide",
-    "label": "Guide outline",
-    "q": "What colour is Rudolph's nose?",
-    "a": "RED",
-    "hint": "Shiny."
-   },
-   {
-    "kind": "color",
-    "label": "Snow paint, red & green + thick brushes",
-    "colors": [
-     {
-      "n": "Snow",
-      "h": "#ffffff"
-     },
-     {
-      "n": "Red",
-      "h": "#d62828"
-     },
-     {
-      "n": "Green",
-      "h": "#2d8a4e"
-     }
-    ],
-    "sizes": [
-     10,
-     18
-    ],
-    "q": "How many letters are in the word CHRISTMAS? Type the number.",
-    "a": "NINE|9",
-    "hint": "Count slowly."
-   },
-   {
-    "kind": "stamp",
-    "label": "Festive stamps",
-    "stamps": [
-     "🎄",
-     "⭐",
-     "🔔",
-     "🕯️",
-     "🍬",
-     "❤️"
-    ],
-    "q": "Santa lives at the ____ Pole.",
-    "a": "NORTH",
-    "hint": "Not south."
-   },
-   {
-    "kind": "stamp",
-    "label": "Christmas decor & gifts",
-    "stamps": [
-     "🎁",
-     "🧦",
-     "🍪",
-     "🧣",
-     "🥛",
-     "🎀"
-    ],
-    "q": "Decode this Morse code: ... -. --- .--  (S is ... , N is -. , O is --- , W is .--)",
-    "a": "SNOW",
-    "hint": "Four letters."
-   },
-   {
-    "kind": "color",
-    "label": "Gold, silver & jewel paints + fine pen",
-    "colors": [
-     {
-      "n": "Gold",
-      "h": "#f2b705"
-     },
-     {
-      "n": "Silver",
-      "h": "#b9c4d0"
-     },
-     {
-      "n": "Blue",
-      "h": "#2563eb"
-     },
-     {
-      "n": "Brown",
-      "h": "#7a4b2a"
-     },
-     {
-      "n": "Candy pink",
-      "h": "#e75a8a"
-     },
-     {
-      "n": "Teal",
-      "h": "#1b998b"
-     }
-    ],
-    "sizes": [
-     2
-    ],
-    "q": "Which movie is about a boy named Kevin who is left behind at Christmas? Three words.",
-    "a": "HOMEALONE|HOMEALONE2",
-    "hint": "Starts with Home."
-   },
-   {
-    "kind": "stamp",
-    "label": "Magic dust & Santa’s friends",
-    "stamps": [
-     "✨",
-     "❄️",
-     "🌟",
-     "🎅",
-     "🦌",
-     "⛄"
-    ],
-    "q": "In The Grinch, what is the name of the town? One word.",
-    "a": "WHOVILLE",
-    "hint": "Who-ville."
-   }
-  ]
- },
- {
-  "name": "Wrap the Gift",
-  "prompt": "Draw a gift box with a big bow.",
-  "guide": "gift",
-  "points": 5,
-  "items": [
-   {
-    "kind": "guide",
-    "label": "Guide outline",
-    "q": "What do you tie on top of a present to make it pretty? One word.",
-    "a": "RIBBON|BOW",
-    "hint": "It is also tied in hair."
-   },
-   {
-    "kind": "color",
-    "label": "Snow paint, red & green + thick brushes",
-    "colors": [
-     {
-      "n": "Snow",
-      "h": "#ffffff"
-     },
-     {
-      "n": "Red",
-      "h": "#d62828"
-     },
-     {
-      "n": "Green",
-      "h": "#2d8a4e"
-     }
-    ],
-    "sizes": [
-     10,
-     18
-    ],
-    "q": "In the Twelve Days song, 12 drummers and 11 pipers: how many musicians is that? Type the number.",
-    "a": "TWENTYTHREE|23",
-    "hint": "12 plus 11."
-   },
-   {
-    "kind": "stamp",
-    "label": "Festive stamps",
-    "stamps": [
-     "🎄",
-     "⭐",
-     "🔔",
-     "🕯️",
-     "🍬",
-     "❤️"
-    ],
-    "q": "Unscramble this word for something that burns on a table: DNLECA",
-    "a": "CANDLE",
-    "hint": "Starts with C."
-   },
-   {
-    "kind": "stamp",
-    "label": "Christmas decor & gifts",
-    "stamps": [
-     "🎁",
-     "🧦",
-     "🍪",
-     "🧣",
-     "🥛",
-     "🎀"
-    ],
-    "q": "Each letter was moved one step forward. Move each letter back one step: HJGU",
-    "a": "GIFT",
-    "hint": "H becomes G."
-   },
-   {
-    "kind": "color",
-    "label": "Gold, silver & jewel paints + fine pen",
-    "colors": [
-     {
-      "n": "Gold",
-      "h": "#f2b705"
-     },
-     {
-      "n": "Silver",
-      "h": "#b9c4d0"
-     },
-     {
-      "n": "Blue",
-      "h": "#2563eb"
-     },
-     {
-      "n": "Brown",
-      "h": "#7a4b2a"
-     },
-     {
-      "n": "Candy pink",
-      "h": "#e75a8a"
-     },
-     {
-      "n": "Teal",
-      "h": "#1b998b"
-     }
-    ],
-    "sizes": [
-     2
-    ],
-    "q": "Christmas Day is on December what? Type the number.",
-    "a": "TWENTYFIVE|25",
-    "hint": "Twenty something."
-   },
-   {
-    "kind": "stamp",
-    "label": "Magic dust & Santa’s friends",
-    "stamps": [
-     "✨",
-     "❄️",
-     "🌟",
-     "🎅",
-     "🦌",
-     "⛄"
-    ],
-    "q": "In the UK, the day after Christmas is called ____ Day.",
-    "a": "BOXING",
-    "hint": "Not a fight."
-   }
-  ]
- },
- {
-  "name": "Santa's Workshop",
-  "prompt": "Draw Santa's workshop with elves and toys. Grand finale, worth double points.",
-  "guide": "workshop",
-  "points": 10,
-  "items": [
-   {
-    "kind": "guide",
-    "label": "Guide outline",
-    "q": "Santa's small helpers who make the toys are called what? One word, plural.",
-    "a": "ELVES|ELF",
-    "hint": "They have pointy ears."
-   },
-   {
-    "kind": "color",
-    "label": "Snow paint, red & green + thick brushes",
-    "colors": [
-     {
-      "n": "Snow",
-      "h": "#ffffff"
-     },
-     {
-      "n": "Red",
-      "h": "#d62828"
-     },
-     {
-      "n": "Green",
-      "h": "#2d8a4e"
-     }
-    ],
-    "sizes": [
-     10,
-     18
-    ],
-    "q": "Unscramble this word for where toys are made: KOWPROSH",
-    "a": "WORKSHOP",
-    "hint": "Starts with W."
-   },
-   {
-    "kind": "stamp",
-    "label": "Festive stamps",
-    "stamps": [
-     "🎄",
-     "⭐",
-     "🔔",
-     "🕯️",
-     "🍬",
-     "❤️"
-    ],
-    "q": "Santa checks his list: naughty or ____ ?",
-    "a": "NICE",
-    "hint": "Four letters."
-   },
-   {
-    "kind": "stamp",
-    "label": "Christmas decor & gifts",
-    "stamps": [
-     "🎁",
-     "🧦",
-     "🍪",
-     "🧣",
-     "🥛",
-     "🎀"
-    ],
-    "q": "Solve: (8 x 7) minus 6. Type the number.",
-    "a": "FIFTY|50",
-    "hint": "56 minus 6."
-   },
-   {
-    "kind": "color",
-    "label": "Gold, silver & jewel paints + fine pen",
-    "colors": [
-     {
-      "n": "Gold",
-      "h": "#f2b705"
-     },
-     {
-      "n": "Silver",
-      "h": "#b9c4d0"
-     },
-     {
-      "n": "Blue",
-      "h": "#2563eb"
-     },
-     {
-      "n": "Brown",
-      "h": "#7a4b2a"
-     },
-     {
-      "n": "Candy pink",
-      "h": "#e75a8a"
-     },
-     {
-      "n": "Teal",
-      "h": "#1b998b"
-     }
-    ],
-    "sizes": [
-     2
-    ],
-    "q": "What is Santa's wife called? Mrs. ____",
-    "a": "CLAUS|MRSCLAUS",
-    "hint": "Same as Santa."
-   },
-   {
-    "kind": "stamp",
-    "label": "Magic dust & Santa’s friends",
-    "stamps": [
-     "✨",
-     "❄️",
-     "🌟",
-     "🎅",
-     "🦌",
-     "⛄"
-    ],
-    "q": "Finish the laugh: Ho Ho ____ !",
-    "a": "HO",
-    "hint": "Two letters."
-   }
-  ]
- }
+    {
+        "name":  "Trim the Tree",
+        "prompt":  "Draw a Christmas tree with decorations.",
+        "guide":  "tree",
+        "points":  5,
+        "items":  [
+                      {
+                          "kind":  "guide",
+                          "label":  "Guide outline",
+                          "q":  "Besides Rudolph, how many reindeer pull Santa\u0027s sleigh? Type the number.",
+                          "a":  "EIGHT|8",
+                          "hint":  "The famous poem names them: Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner and Blitzen."
+                      },
+                      {
+                          "kind":  "color",
+                          "label":  "Snow paint, red \u0026 green + thick brushes",
+                          "colors":  [
+                                         {
+                                             "n":  "Snow",
+                                             "h":  "#ffffff"
+                                         },
+                                         {
+                                             "n":  "Red",
+                                             "h":  "#d62828"
+                                         },
+                                         {
+                                             "n":  "Green",
+                                             "h":  "#2d8a4e"
+                                         }
+                                     ],
+                          "sizes":  [
+                                        10,
+                                        18
+                                    ],
+                          "q":  "Unscramble this word for something you hang on a tree: RNAMOTEN",
+                          "a":  "ORNAMENT",
+                          "hint":  "It starts with O."
+                      },
+                      {
+                          "kind":  "stamp",
+                          "label":  "Festive stamps",
+                          "stamps":  [
+                                         "🎄",
+                                         "⭐",
+                                         "🔔",
+                                         "🕯️",
+                                         "🍬",
+                                         "❤️"
+                                     ],
+                          "q":  "Santa slides down the ____ to deliver presents. One word.",
+                          "a":  "CHIMNEY",
+                          "hint":  "It is part of the roof."
+                      },
+                      {
+                          "kind":  "stamp",
+                          "label":  "Christmas decor \u0026 gifts",
+                          "stamps":  [
+                                         "🎁",
+                                         "🧦",
+                                         "🍪",
+                                         "🧣",
+                                         "🥛",
+                                         "🎀"
+                                     ],
+                          "q":  "I am made of snow, with a carrot nose and coal eyes. What am I?",
+                          "a":  "SNOWMAN|ASNOWMAN",
+                          "hint":  "Frosty is one."
+                      },
+                      {
+                          "kind":  "color",
+                          "label":  "Gold, silver \u0026 jewel paints + fine pen",
+                          "colors":  [
+                                         {
+                                             "n":  "Gold",
+                                             "h":  "#f2b705"
+                                         },
+                                         {
+                                             "n":  "Silver",
+                                             "h":  "#b9c4d0"
+                                         },
+                                         {
+                                             "n":  "Blue",
+                                             "h":  "#2563eb"
+                                         },
+                                         {
+                                             "n":  "Brown",
+                                             "h":  "#7a4b2a"
+                                         },
+                                         {
+                                             "n":  "Candy pink",
+                                             "h":  "#e75a8a"
+                                         },
+                                         {
+                                             "n":  "Teal",
+                                             "h":  "#1b998b"
+                                         }
+                                     ],
+                          "sizes":  [
+                                        2
+                                    ],
+                          "q":  "In the song, how many days of Christmas are there? Type the number.",
+                          "a":  "TWELVE|12",
+                          "hint":  "The twelve days song."
+                      },
+                      {
+                          "kind":  "stamp",
+                          "label":  "Magic dust \u0026 Santa’s friends",
+                          "stamps":  [
+                                         "✨",
+                                         "❄️",
+                                         "🌟",
+                                         "🎅",
+                                         "🦌",
+                                         "⛄"
+                                     ],
+                          "q":  "What colour are Santa\u0027s boots, traditionally?",
+                          "a":  "BLACK",
+                          "hint":  "Not red."
+                      }
+                  ]
+    },
+    {
+        "name":  "Build a Snowman",
+        "prompt":  "Draw a snowman with a hat and a scarf.",
+        "guide":  "snowman",
+        "points":  5,
+        "items":  [
+                      {
+                          "kind":  "guide",
+                          "label":  "Guide outline",
+                          "q":  "Finish the song: Jingle ____, jingle all the way.",
+                          "a":  "BELLS",
+                          "hint":  "It rings."
+                      },
+                      {
+                          "kind":  "color",
+                          "label":  "Snow paint, red \u0026 green + thick brushes",
+                          "colors":  [
+                                         {
+                                             "n":  "Snow",
+                                             "h":  "#ffffff"
+                                         },
+                                         {
+                                             "n":  "Red",
+                                             "h":  "#d62828"
+                                         },
+                                         {
+                                             "n":  "Green",
+                                             "h":  "#2d8a4e"
+                                         }
+                                     ],
+                          "sizes":  [
+                                        10,
+                                        18
+                                    ],
+                          "q":  "Unscramble this word for a gift: SENTPRE",
+                          "a":  "PRESENT",
+                          "hint":  "It starts with P."
+                      },
+                      {
+                          "kind":  "stamp",
+                          "label":  "Festive stamps",
+                          "stamps":  [
+                                         "🎄",
+                                         "⭐",
+                                         "🔔",
+                                         "🕯️",
+                                         "🍬",
+                                         "❤️"
+                                     ],
+                          "q":  "What do elves make in Santa\u0027s workshop? One word, plural.",
+                          "a":  "TOYS|PRESENTS|GIFTS",
+                          "hint":  "Children play with them."
+                      },
+                      {
+                          "kind":  "stamp",
+                          "label":  "Christmas decor \u0026 gifts",
+                          "stamps":  [
+                                         "🎁",
+                                         "🧦",
+                                         "🍪",
+                                         "🧣",
+                                         "🥛",
+                                         "🎀"
+                                     ],
+                          "q":  "Each letter was moved one step forward. Move each letter back one step: TOPXGMBLF",
+                          "a":  "SNOWFLAKE",
+                          "hint":  "T becomes S."
+                      },
+                      {
+                          "kind":  "color",
+                          "label":  "Gold, silver \u0026 jewel paints + fine pen",
+                          "colors":  [
+                                         {
+                                             "n":  "Gold",
+                                             "h":  "#f2b705"
+                                         },
+                                         {
+                                             "n":  "Silver",
+                                             "h":  "#b9c4d0"
+                                         },
+                                         {
+                                             "n":  "Blue",
+                                             "h":  "#2563eb"
+                                         },
+                                         {
+                                             "n":  "Brown",
+                                             "h":  "#7a4b2a"
+                                         },
+                                         {
+                                             "n":  "Candy pink",
+                                             "h":  "#e75a8a"
+                                         },
+                                         {
+                                             "n":  "Teal",
+                                             "h":  "#1b998b"
+                                         }
+                                     ],
+                          "sizes":  [
+                                        2
+                                    ],
+                          "q":  "How many arms does a snowflake have? Type the number.",
+                          "a":  "SIX|6",
+                          "hint":  "Hexagon."
+                      },
+                      {
+                          "kind":  "stamp",
+                          "label":  "Magic dust \u0026 Santa’s friends",
+                          "stamps":  [
+                                         "✨",
+                                         "❄️",
+                                         "🌟",
+                                         "🎅",
+                                         "🦌",
+                                         "⛄"
+                                     ],
+                          "q":  "What is the name of the Grinch\u0027s dog?",
+                          "a":  "MAX",
+                          "hint":  "Three letters."
+                      }
+                  ]
+    },
+    {
+        "name":  "Santa\u0027s Sleigh",
+        "prompt":  "Draw Santa\u0027s sleigh full of presents.",
+        "guide":  "sleigh",
+        "points":  5,
+        "items":  [
+                      {
+                          "kind":  "guide",
+                          "label":  "Guide outline",
+                          "q":  "Which reindeer has a red nose?",
+                          "a":  "RUDOLPH|RUDOLPHTHEREDNOSEDREINDEER",
+                          "hint":  "Rudolph."
+                      },
+                      {
+                          "kind":  "color",
+                          "label":  "Snow paint, red \u0026 green + thick brushes",
+                          "colors":  [
+                                         {
+                                             "n":  "Snow",
+                                             "h":  "#ffffff"
+                                         },
+                                         {
+                                             "n":  "Red",
+                                             "h":  "#d62828"
+                                         },
+                                         {
+                                             "n":  "Green",
+                                             "h":  "#2d8a4e"
+                                         }
+                                     ],
+                          "sizes":  [
+                                        10,
+                                        18
+                                    ],
+                          "q":  "Santa leaves 3 gifts at each of 4 houses. How many gifts is that? Type the number.",
+                          "a":  "TWELVE|12",
+                          "hint":  "3 times 4."
+                      },
+                      {
+                          "kind":  "stamp",
+                          "label":  "Festive stamps",
+                          "stamps":  [
+                                         "🎄",
+                                         "⭐",
+                                         "🔔",
+                                         "🕯️",
+                                         "🍬",
+                                         "❤️"
+                                     ],
+                          "q":  "Which of the eight reindeer comes first alphabetically? Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen.",
+                          "a":  "BLITZEN",
+                          "hint":  "Starts with B."
+                      },
+                      {
+                          "kind":  "stamp",
+                          "label":  "Christmas decor \u0026 gifts",
+                          "stamps":  [
+                                         "🎁",
+                                         "🧦",
+                                         "🍪",
+                                         "🧣",
+                                         "🥛",
+                                         "🎀"
+                                     ],
+                          "q":  "I am a green plant and people kiss under me at Christmas. What am I?",
+                          "a":  "MISTLETOE",
+                          "hint":  "Starts with M."
+                      },
+                      {
+                          "kind":  "color",
+                          "label":  "Gold, silver \u0026 jewel paints + fine pen",
+                          "colors":  [
+                                         {
+                                             "n":  "Gold",
+                                             "h":  "#f2b705"
+                                         },
+                                         {
+                                             "n":  "Silver",
+                                             "h":  "#b9c4d0"
+                                         },
+                                         {
+                                             "n":  "Blue",
+                                             "h":  "#2563eb"
+                                         },
+                                         {
+                                             "n":  "Brown",
+                                             "h":  "#7a4b2a"
+                                         },
+                                         {
+                                             "n":  "Candy pink",
+                                             "h":  "#e75a8a"
+                                         },
+                                         {
+                                             "n":  "Teal",
+                                             "h":  "#1b998b"
+                                         }
+                                     ],
+                          "sizes":  [
+                                        2
+                                    ],
+                          "q":  "Unscramble this word for something hung by the fireplace: KCINTSGO",
+                          "a":  "STOCKING",
+                          "hint":  "It holds small gifts."
+                      },
+                      {
+                          "kind":  "stamp",
+                          "label":  "Magic dust \u0026 Santa’s friends",
+                          "stamps":  [
+                                         "✨",
+                                         "❄️",
+                                         "🌟",
+                                         "🎅",
+                                         "🦌",
+                                         "⛄"
+                                     ],
+                          "q":  "What white drink do people leave out for Santa with the cookies?",
+                          "a":  "MILK",
+                          "hint":  "From a cow."
+                      }
+                  ]
+    },
+    {
+        "name":  "Rudolph the Reindeer",
+        "prompt":  "Draw Rudolph the red-nosed reindeer.",
+        "guide":  "reindeer",
+        "points":  5,
+        "items":  [
+                      {
+                          "kind":  "guide",
+                          "label":  "Guide outline",
+                          "q":  "What colour is Rudolph\u0027s nose?",
+                          "a":  "RED",
+                          "hint":  "Shiny."
+                      },
+                      {
+                          "kind":  "color",
+                          "label":  "Snow paint, red \u0026 green + thick brushes",
+                          "colors":  [
+                                         {
+                                             "n":  "Snow",
+                                             "h":  "#ffffff"
+                                         },
+                                         {
+                                             "n":  "Red",
+                                             "h":  "#d62828"
+                                         },
+                                         {
+                                             "n":  "Green",
+                                             "h":  "#2d8a4e"
+                                         }
+                                     ],
+                          "sizes":  [
+                                        10,
+                                        18
+                                    ],
+                          "q":  "How many letters are in the word CHRISTMAS? Type the number.",
+                          "a":  "NINE|9",
+                          "hint":  "Count slowly."
+                      },
+                      {
+                          "kind":  "stamp",
+                          "label":  "Festive stamps",
+                          "stamps":  [
+                                         "🎄",
+                                         "⭐",
+                                         "🔔",
+                                         "🕯️",
+                                         "🍬",
+                                         "❤️"
+                                     ],
+                          "q":  "Santa lives at the ____ Pole.",
+                          "a":  "NORTH",
+                          "hint":  "Not south."
+                      },
+                      {
+                          "kind":  "stamp",
+                          "label":  "Christmas decor \u0026 gifts",
+                          "stamps":  [
+                                         "🎁",
+                                         "🧦",
+                                         "🍪",
+                                         "🧣",
+                                         "🥛",
+                                         "🎀"
+                                     ],
+                          "q":  "Decode this Morse code: ... -. --- .--  (S is ... , N is -. , O is --- , W is .--)",
+                          "a":  "SNOW",
+                          "hint":  "Four letters."
+                      },
+                      {
+                          "kind":  "color",
+                          "label":  "Gold, silver \u0026 jewel paints + fine pen",
+                          "colors":  [
+                                         {
+                                             "n":  "Gold",
+                                             "h":  "#f2b705"
+                                         },
+                                         {
+                                             "n":  "Silver",
+                                             "h":  "#b9c4d0"
+                                         },
+                                         {
+                                             "n":  "Blue",
+                                             "h":  "#2563eb"
+                                         },
+                                         {
+                                             "n":  "Brown",
+                                             "h":  "#7a4b2a"
+                                         },
+                                         {
+                                             "n":  "Candy pink",
+                                             "h":  "#e75a8a"
+                                         },
+                                         {
+                                             "n":  "Teal",
+                                             "h":  "#1b998b"
+                                         }
+                                     ],
+                          "sizes":  [
+                                        2
+                                    ],
+                          "q":  "Which movie is about a boy named Kevin who is left behind at Christmas? Three words.",
+                          "a":  "HOMEALONE|HOMEALONE2",
+                          "hint":  "Starts with Home."
+                      },
+                      {
+                          "kind":  "stamp",
+                          "label":  "Magic dust \u0026 Santa’s friends",
+                          "stamps":  [
+                                         "✨",
+                                         "❄️",
+                                         "🌟",
+                                         "🎅",
+                                         "🦌",
+                                         "⛄"
+                                     ],
+                          "q":  "In The Grinch, what is the name of the town? One word.",
+                          "a":  "WHOVILLE",
+                          "hint":  "Who-ville."
+                      }
+                  ]
+    },
+    {
+        "name":  "Wrap the Gift",
+        "prompt":  "Draw a gift box with a big bow.",
+        "guide":  "gift",
+        "points":  5,
+        "items":  [
+                      {
+                          "kind":  "guide",
+                          "label":  "Guide outline",
+                          "q":  "What do you tie on top of a present to make it pretty? One word.",
+                          "a":  "RIBBON|BOW",
+                          "hint":  "It is also tied in hair."
+                      },
+                      {
+                          "kind":  "color",
+                          "label":  "Snow paint, red \u0026 green + thick brushes",
+                          "colors":  [
+                                         {
+                                             "n":  "Snow",
+                                             "h":  "#ffffff"
+                                         },
+                                         {
+                                             "n":  "Red",
+                                             "h":  "#d62828"
+                                         },
+                                         {
+                                             "n":  "Green",
+                                             "h":  "#2d8a4e"
+                                         }
+                                     ],
+                          "sizes":  [
+                                        10,
+                                        18
+                                    ],
+                          "q":  "In the Twelve Days song, 12 drummers and 11 pipers: how many musicians is that? Type the number.",
+                          "a":  "TWENTYTHREE|23",
+                          "hint":  "12 plus 11."
+                      },
+                      {
+                          "kind":  "stamp",
+                          "label":  "Festive stamps",
+                          "stamps":  [
+                                         "🎄",
+                                         "⭐",
+                                         "🔔",
+                                         "🕯️",
+                                         "🍬",
+                                         "❤️"
+                                     ],
+                          "q":  "Unscramble this word for something that burns on a table: DNLECA",
+                          "a":  "CANDLE",
+                          "hint":  "Starts with C."
+                      },
+                      {
+                          "kind":  "stamp",
+                          "label":  "Christmas decor \u0026 gifts",
+                          "stamps":  [
+                                         "🎁",
+                                         "🧦",
+                                         "🍪",
+                                         "🧣",
+                                         "🥛",
+                                         "🎀"
+                                     ],
+                          "q":  "Each letter was moved one step forward. Move each letter back one step: HJGU",
+                          "a":  "GIFT",
+                          "hint":  "H becomes G."
+                      },
+                      {
+                          "kind":  "color",
+                          "label":  "Gold, silver \u0026 jewel paints + fine pen",
+                          "colors":  [
+                                         {
+                                             "n":  "Gold",
+                                             "h":  "#f2b705"
+                                         },
+                                         {
+                                             "n":  "Silver",
+                                             "h":  "#b9c4d0"
+                                         },
+                                         {
+                                             "n":  "Blue",
+                                             "h":  "#2563eb"
+                                         },
+                                         {
+                                             "n":  "Brown",
+                                             "h":  "#7a4b2a"
+                                         },
+                                         {
+                                             "n":  "Candy pink",
+                                             "h":  "#e75a8a"
+                                         },
+                                         {
+                                             "n":  "Teal",
+                                             "h":  "#1b998b"
+                                         }
+                                     ],
+                          "sizes":  [
+                                        2
+                                    ],
+                          "q":  "Christmas Day is on December what? Type the number.",
+                          "a":  "TWENTYFIVE|25",
+                          "hint":  "Twenty something."
+                      },
+                      {
+                          "kind":  "stamp",
+                          "label":  "Magic dust \u0026 Santa’s friends",
+                          "stamps":  [
+                                         "✨",
+                                         "❄️",
+                                         "🌟",
+                                         "🎅",
+                                         "🦌",
+                                         "⛄"
+                                     ],
+                          "q":  "In the UK, the day after Christmas is called ____ Day.",
+                          "a":  "BOXING",
+                          "hint":  "Not a fight."
+                      }
+                  ]
+    },
+    {
+        "name":  "Santa\u0027s Workshop Village",
+        "prompt":  "Draw the whole village, with Santa\u0027s Workshop at the heart of it. Add elves, toys, snow and lights. Grand finale, worth double points!",
+        "guide":  "workshop",
+        "points":  10,
+        "items":  [
+                      {
+                          "kind":  "guide",
+                          "label":  "Guide outline",
+                          "q":  "Santa\u0027s small helpers who make the toys are called what? One word, plural.",
+                          "a":  "ELVES|ELF",
+                          "hint":  "They have pointy ears."
+                      },
+                      {
+                          "kind":  "color",
+                          "label":  "Snow paint, red \u0026 green + thick brushes",
+                          "colors":  [
+                                         {
+                                             "n":  "Snow",
+                                             "h":  "#ffffff"
+                                         },
+                                         {
+                                             "n":  "Red",
+                                             "h":  "#d62828"
+                                         },
+                                         {
+                                             "n":  "Green",
+                                             "h":  "#2d8a4e"
+                                         }
+                                     ],
+                          "sizes":  [
+                                        10,
+                                        18
+                                    ],
+                          "q":  "Unscramble this word for where toys are made: KOWPROSH",
+                          "a":  "WORKSHOP",
+                          "hint":  "Starts with W."
+                      },
+                      {
+                          "kind":  "stamp",
+                          "label":  "Festive stamps",
+                          "stamps":  [
+                                         "🎄",
+                                         "⭐",
+                                         "🔔",
+                                         "🕯️",
+                                         "🍬",
+                                         "❤️"
+                                     ],
+                          "q":  "Santa checks his list: naughty or ____ ?",
+                          "a":  "NICE",
+                          "hint":  "Four letters."
+                      },
+                      {
+                          "kind":  "stamp",
+                          "label":  "Christmas decor \u0026 gifts",
+                          "stamps":  [
+                                         "🎁",
+                                         "🧦",
+                                         "🍪",
+                                         "🧣",
+                                         "🥛",
+                                         "🎀"
+                                     ],
+                          "q":  "Solve: (8 x 7) minus 6. Type the number.",
+                          "a":  "FIFTY|50",
+                          "hint":  "56 minus 6."
+                      },
+                      {
+                          "kind":  "color",
+                          "label":  "Gold, silver \u0026 jewel paints + fine pen",
+                          "colors":  [
+                                         {
+                                             "n":  "Gold",
+                                             "h":  "#f2b705"
+                                         },
+                                         {
+                                             "n":  "Silver",
+                                             "h":  "#b9c4d0"
+                                         },
+                                         {
+                                             "n":  "Blue",
+                                             "h":  "#2563eb"
+                                         },
+                                         {
+                                             "n":  "Brown",
+                                             "h":  "#7a4b2a"
+                                         },
+                                         {
+                                             "n":  "Candy pink",
+                                             "h":  "#e75a8a"
+                                         },
+                                         {
+                                             "n":  "Teal",
+                                             "h":  "#1b998b"
+                                         }
+                                     ],
+                          "sizes":  [
+                                        2
+                                    ],
+                          "q":  "What is Santa\u0027s wife called? Mrs. ____",
+                          "a":  "CLAUS|MRSCLAUS",
+                          "hint":  "Same as Santa."
+                      },
+                      {
+                          "kind":  "stamp",
+                          "label":  "Magic dust \u0026 Santa’s friends",
+                          "stamps":  [
+                                         "✨",
+                                         "❄️",
+                                         "🌟",
+                                         "🎅",
+                                         "🦌",
+                                         "⛄"
+                                     ],
+                          "q":  "Finish the laugh: Ho Ho ____ !",
+                          "a":  "HO",
+                          "hint":  "Two letters."
+                      }
+                  ]
+    }
 ]
