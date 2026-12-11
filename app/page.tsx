@@ -3,6 +3,7 @@ import {useCallback,useEffect,useRef,useState} from 'react';
 import {W,H,paint,type Stroke,type Data,type Pt} from '../lib/draw';
 import {prop} from '../lib/sfx';
 import {musicInit,isMuted,setDuck,toggleMute} from '../lib/music';
+function Bauble({cls=''}:{cls?:string}){return <div className={`bauble ${cls}`} aria-hidden="true"><i className="bstring"/><i className="bcap"/><div className="bball"><img src="/taxace-logo.png" alt="TaxAce"/></div></div>}
 function MusicBtn({host,duck}:{host:boolean,duck:boolean}){const [m,setM]=useState(true);useEffect(()=>{musicInit(!host);setM(isMuted())},[host]);useEffect(()=>{setDuck(duck)},[duck]);return <button className="musicBtn" onClick={()=>setM(toggleMute())} aria-label="Toggle background music" title="Background music">{m?'🔇 Music off':'🎵 Music on'}</button>}
 type Kit={colors:string[];sizes:number[];stamps:string[];guide:boolean};
 type Q={idx:number;text:string}|null;
@@ -66,7 +67,7 @@ function DrawScreen({game,remaining,refresh}:{game:Game;remaining:number;refresh
  const k=my.kit,guide=k.guide&&showGuide?game.round.guide:null;
  return <section className="drawGrid"><div className="drawMain">
   {banner&&<div className="unlockBanner">{banner}</div>}
-  <div className="boardWrap"><Board list={s.list} ver={s.ver} guide={guide} canDraw={open} tool={tool} onCommit={commit}/>{!open&&<div className="lockedMsg">{remaining<=0?"Time's up! The Game Master will start voting.":'Waiting for the Game Master to open the workshop.'}</div>}</div>
+  <div className="boardWrap"><Board list={s.list} ver={s.ver} guide={guide} canDraw={open} tool={tool} onCommit={commit}/><img className="wmark" src="/taxace-logo.png" alt="" aria-hidden="true"/>{!open&&<div className="lockedMsg">{remaining<=0?"Time's up! The Game Master will start voting.":'Waiting for the Game Master to open the workshop.'}</div>}</div>
   <div className="toolbar">
    <div className="tgroup"><button className={tool.mode==='pen'?'on':''} onClick={()=>setTool({...tool,mode:'pen'})}>✏️ Pen</button>
     {k.colors.map(c=><button key={c} className={`sw${tool.mode==='pen'&&tool.color===c?' on':''}`} style={{background:c}} aria-label={`Color ${c}`} onClick={()=>setTool({...tool,mode:'pen',color:c})}/>)}</div>
@@ -87,7 +88,7 @@ function DrawScreen({game,remaining,refresh}:{game:Game;remaining:number;refresh
 }
 
 export default function Home(){
- const [game,setGame]=useState<Game|null>(null),[role,setRole]=useState<'host'|'player'>('player'),[name,setName]=useState(''),[pin,setPin]=useState(''),[pwd,setPwd]=useState(''),[err,setErr]=useState(''),[busy,setBusy]=useState(false),[now,setNow]=useState(Date.now()),[pickA,setPickA]=useState(0),[pickB,setPickB]=useState(0);
+ const [game,setGame]=useState<Game|null>(null),[role,setRole]=useState<'host'|'player'>('player'),[name,setName]=useState(''),[pin,setPin]=useState(''),[pwd,setPwd]=useState(''),[err,setErr]=useState(''),[busy,setBusy]=useState(false),[now,setNow]=useState(Date.now()),[pickA,setPickA]=useState(0),[pickB,setPickB]=useState(0),[two,setTwo]=useState(false);
  const skew=useRef(0);
  const refresh=useCallback(async()=>{try{const r=await fetch('/api/state',{cache:'no-store'});if(r.status===401){setGame(null);return}if(r.ok){const d=await r.json();skew.current=Date.parse(d.serverNow)-Date.now();setGame(d)}}catch{}},[]);
  useEffect(()=>{refresh();const p=setInterval(refresh,1600),c=setInterval(()=>setNow(Date.now()),250);return()=>{clearInterval(p);clearInterval(c)}},[refresh]);
@@ -95,17 +96,17 @@ export default function Home(){
  async function act(action:string,extra?:object){setBusy(true);setErr('');try{await post('/api/host',{action,...extra});await refresh()}catch(er){setErr((er as Error).message)}finally{setBusy(false)}}
  async function logout(){await fetch('/api/auth',{method:'DELETE'});setGame(null)}
  const phase=game?.state.phase||'intro',rnd=game?.state.rnd||0;
- useEffect(()=>{setPickA(0);setPickB(0)},[rnd]);
+ useEffect(()=>{setPickA(0);setPickB(0);setTwo(false)},[rnd]);
  const remaining=game?.state.expires_at?Math.max(0,Math.ceil((new Date(game.state.expires_at).getTime()-(now+skew.current))/1000)):game?.state.round_seconds||300;
 
  if(!game)return <main className="login"><div className="brand">🎄 SANTA'S WORKSHOP RUSH</div><h1>Enter the Workshop</h1><p>Join the live Christmas drawing challenge.</p><div className="tabs"><button className={role==='player'?'selected':''} onClick={()=>setRole('player')}>Participant</button><button className={role==='host'?'selected':''} onClick={()=>setRole('host')}>Game Master</button></div><form onSubmit={login}>{role==='player'?<><label>Participant name</label><select value={name} onChange={e=>setName(e.target.value)} required><option value="">Select your name</option>{NAMES.map(n=><option key={n}>{n}</option>)}</select><label>Your private access PIN</label><input type="password" value={pin} onChange={e=>setPin(e.target.value)} required placeholder="Access PIN"/></>:<><label>Game Master password</label><input type="password" value={pwd} onChange={e=>setPwd(e.target.value)} required placeholder="Host password"/></>}<button className="primary" disabled={busy}>Enter the Workshop</button></form>{err&&<p className="error">{err}</p>}</main>;
  const isHost=game.role==='host',myTeam=game.team,counts=game.votes.counts;
  const ranked=counts?[...counts].sort((a,b)=>b.n-a.n||a.team-b.team):[];
- const a=pickA||ranked[0]?.team||1,b=pickB||ranked[1]?.team||2,tie=ranked.length===3&&ranked[1].n===ranked[2].n;
+ const a=pickA||ranked[0]?.team||1,b=pickB||ranked[1]?.team||2,tie=two?ranked.length===3&&ranked[1].n===ranked[2].n:ranked.length>1&&ranked[0].n===ranked[1].n;
  const roundAwards=game.awards.filter(x=>x.rnd===rnd);
  const last=rnd===game.totalRounds-1;
 
- if(phase==='intro')return <div className="intro"><MusicBtn host={isHost} duck={false}/>
+ if(phase==='intro')return <div className="intro"><Bauble cls="bigB"/><MusicBtn host={isHost} duck={false}/>
   <div className="stars"/><div className="moon"/>
   <div className="lights">{[...Array(26)].map((_,i)=><i key={i} className={`bulb c${i%4}`}/>)}</div>
   {[...Array(46)].map((_,i)=>{const z=2+(i*5)%5;return <span key={i} className="flake" style={{left:`${(i*29)%100}%`,width:z,height:z,animationDuration:`${10+(i*5)%10}s`,animationDelay:`-${(i*3)%16}s`}}/>})}
@@ -133,7 +134,7 @@ export default function Home(){
    {err&&<p className="error">{err}</p>}
   </div></div>;
 
- return <div className="shell"><div className="snowFoot"/><MusicBtn host={isHost} duck={false}/>
+ return <div className="shell"><div className="snowFoot"/><Bauble/><MusicBtn host={isHost} duck={false}/>
   <header><div><div className="brand">🎄 SANTA'S WORKSHOP RUSH</div><span className="muted">{isHost?'GAME MASTER':'PARTICIPANT'} · {game.name}{myTeam?` · Team ${myTeam}`:''}</span></div>
    <div className="headRight"><strong>ROUND {rnd+1} / {game.totalRounds}</strong><strong className="timer">{phase==='drawing'?fmt(remaining):'--:--'}</strong><button onClick={logout}>Exit</button></div></header>
   <div className="leaderboard">{game.scores.map(s=><div key={s.team} className={`team t${s.team}${s.team===myTeam?' mine':''}`}><span>TEAM {s.team}{s.team===myTeam?' (you)':''}</span><b>{s.points} pts</b></div>)}</div>
@@ -142,7 +143,7 @@ export default function Home(){
    {phase==='ready'&&<><label>Drawing time</label><select defaultValue={String(game.state.round_seconds)} onChange={e=>act('duration',{seconds:Number(e.target.value)})}>{[[120,'2 minutes'],[180,'3 minutes'],[240,'4 minutes'],[300,'5 minutes'],[360,'6 minutes'],[480,'8 minutes'],[600,'10 minutes']].map(([v,l])=><option key={v} value={v}>{l}</option>)}</select><button className="primary" disabled={busy} onClick={()=>act('open')}>Open the workshop (start timer)</button></>}
    {phase==='drawing'&&<><span className="count">Drawing in progress</span><button className="primary" disabled={busy} onClick={()=>act('voting')}>End drawing, start voting</button></>}
    {phase==='voting'&&<><span className="count">Votes in: {counts?counts.reduce((n,c)=>n+c.n,0):0} of {game.players.length}</span><button className="primary" disabled={busy} onClick={()=>act('results')}>Close voting, show results</button></>}
-   {phase==='results'&&!game.state.awarded&&<><label>1st</label><select value={a} onChange={e=>setPickA(Number(e.target.value))}>{[1,2,3].map(t=><option key={t} value={t}>Team {t}</option>)}</select><label>2nd</label><select value={b} onChange={e=>setPickB(Number(e.target.value))}>{[1,2,3].map(t=><option key={t} value={t}>Team {t}</option>)}</select><button className="primary" disabled={busy||a===b} onClick={()=>act('award',{first:a,second:b})}>Award {game.round.points} points each</button>{tie&&<span className="warn">Tie for 2nd place: choose who earns the points.</span>}</>}
+   {phase==='results'&&!game.state.awarded&&<><label>Winners</label><select value={two?2:1} onChange={e=>setTwo(e.target.value==='2')}><option value={1}>1 winner</option><option value={2}>2 winners</option></select><label>{two?'1st':'Winner'}</label><select value={a} onChange={e=>setPickA(Number(e.target.value))}>{[1,2,3].map(t=><option key={t} value={t}>Team {t}</option>)}</select>{two&&<><label>2nd</label><select value={b} onChange={e=>setPickB(Number(e.target.value))}>{[1,2,3].map(t=><option key={t} value={t}>Team {t}</option>)}</select></>}<button className="primary" disabled={busy||(two&&a===b)} onClick={()=>act('award',two?{first:a,second:b}:{first:a})}>{two?`Award ${game.round.points} points each`:`Award ${game.round.points} points`}</button>{tie&&<span className="warn">{two?'Tie for 2nd place: choose who earns the points.':'Tie for 1st place: choose the winner.'}</span>}</>}
    {phase==='results'&&game.state.awarded&&<button className="primary" disabled={busy} onClick={()=>act(last?'end':'next')}>{last?'Finish game':'Next round'}</button>}
    {phase==='ready'&&<span className="muted">Next up: {game.round.name}</span>}
   </div><button className="danger" onClick={()=>{if(confirm('Reset the ENTIRE game and erase ALL scores, drawings and votes?'))act('reset')}}>Reset game</button></div>}
@@ -161,7 +162,7 @@ export default function Home(){
    <section className="gallery">{[1,2,3].map(t=>{const n=counts?.find(c=>c.team===t)?.n;const won=roundAwards.some(x=>x.team===t);
     return <Preview key={t} team={t} rnd={rnd} on ms={4000} title={t===myTeam?`Team ${t} (your drawing)`:`Team ${t}`} badge={<>{won&&<span className="pill gold">+{game.round.points} pts</span>}{n!==undefined&&<span className="pill">{n} vote{n===1?'':'s'}</span>}</>}
      footer={!isHost&&phase==='voting'?<button className={game.votes.mine===t?'primary':''} disabled={t===myTeam} onClick={()=>post('/api/vote',{team:t}).then(refresh).catch(e=>setErr((e as Error).message))}>{t===myTeam?'Your team':game.votes.mine===t?'✓ Your vote':`Vote for Team ${t}`}</button>:undefined}/>})}</section>
-   {phase==='results'&&game.state.awarded&&<section className="card"><h2>Round result</h2><p>{roundAwards.length?`${roundAwards.map(x=>`Team ${x.team}`).join(' and ')} earn${roundAwards.length===1?'s':''} ${game.round.points} points each!`:'No points awarded this round.'}</p></section>}</>}
+   {phase==='results'&&game.state.awarded&&<section className="card"><h2>Round result</h2><p>{roundAwards.length?`${roundAwards.map(x=>`Team ${x.team}`).join(' and ')} earn${roundAwards.length===1?'s':''} ${game.round.points} points${roundAwards.length===1?'':' each'}!`:'No points awarded this round.'}</p></section>}</>}
 
   {phase==='ended'&&<section className="card finale"><div className="eyebrow">MERRY CHRISTMAS</div><h1>🎄 The workshop is closed!</h1>
    {(()=>{const top=Math.max(...game.scores.map(s=>s.points)),win=game.scores.filter(s=>s.points===top);return <p className="story">{win.length>1?`It's a tie between ${win.map(s=>`Team ${s.team}`).join(' and ')}`:`Team ${win[0].team} wins`} with {top} points! Thank you for playing.</p>})()}
