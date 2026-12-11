@@ -57,7 +57,7 @@
 | 5 | Gold, silver & jewel paints + fine pen | Christmas Day is on December what? Type the number. | TWENTYFIVE / 25 |
 | 6 | Magic dust & Santa's friends | In the UK, the day after Christmas is called ____ Day. | BOXING |
 
-## Round 6 - Santa's Workshop (10 pts)
+## Round 6 - Santa's Workshop Village (10 pts)
 
 | # | Unlocks | Question | Answer(s) |
 |---|---|---|---|
@@ -67,6 +67,7 @@
 | 4 | Christmas decor & gifts | Solve: (8 x 7) minus 6. Type the number. | FIFTY / 50 |
 | 5 | Gold, silver & jewel paints + fine pen | What is Santa's wife called? Mrs. ____ | CLAUS / MRSCLAUS |
 | 6 | Magic dust & Santa's friends | Finish the laugh: Ho Ho ____ ! | HO |
+
 
 
 
