@@ -34,9 +34,9 @@ function useStrokes(team:number,rnd:number,on:boolean,ms:number){
   poll();const t=setInterval(poll,ms);return()=>{stop=true;clearInterval(t)}},[team,rnd,on,ms,bump]);
  return {list,ver,bump};
 }
-function Board({list,ver,guide,canDraw,tool,onCommit}:{list:React.MutableRefObject<Stroke[]>;ver:number;guide:string|null;canDraw:boolean;tool?:Tool;onCommit?:(d:Data)=>void}){
+function Board({list,ver,guide,canDraw,tool,onCommit,rnd=0}:{rnd?:number;list:React.MutableRefObject<Stroke[]>;ver:number;guide:string|null;canDraw:boolean;tool?:Tool;onCommit?:(d:Data)=>void}){
  const ref=useRef<HTMLCanvasElement>(null),cur=useRef<Pt[]|null>(null);
- const redraw=useCallback((live?:Data|null)=>{const ctx=ref.current?.getContext('2d');if(ctx)paint(ctx,list.current,guide,live)},[guide,list]);
+ const redraw=useCallback((live?:Data|null)=>{const ctx=ref.current?.getContext('2d');if(ctx)paint(ctx,list.current,guide,live,rnd)},[guide,list,rnd]);
  useEffect(()=>{redraw()},[ver,redraw]);
  const pt=(e:React.PointerEvent):Pt=>{const r=ref.current!.getBoundingClientRect();return[Math.max(0,Math.min(W,Math.round((e.clientX-r.left)/r.width*W))),Math.max(0,Math.min(H,Math.round((e.clientY-r.top)/r.height*H)))]};
  const liveData=():Data=>({t:'line',c:tool!.color,w:tool!.size,p:cur.current||[]});
@@ -49,7 +49,7 @@ function Board({list,ver,guide,canDraw,tool,onCommit}:{list:React.MutableRefObje
 }
 function Preview({team,rnd,on,ms,title,badge,footer}:{team:number;rnd:number;on:boolean;ms:number;title:string;badge?:React.ReactNode;footer?:React.ReactNode}){
  const s=useStrokes(team,rnd,on,ms);
- return <div className={`preview t${team}`}><div className="pvHead"><b>{title}</b>{badge}</div><Board list={s.list} ver={s.ver} guide={null} canDraw={false}/>{footer}</div>;
+ return <div className={`preview t${team}`}><div className="pvHead"><b>{title}</b>{badge}</div><Board rnd={rnd} list={s.list} ver={s.ver} guide={null} canDraw={false}/>{footer}</div>;
 }
 
 function DrawScreen({game,remaining,refresh}:{game:Game;remaining:number;refresh:()=>void}){
@@ -67,7 +67,7 @@ function DrawScreen({game,remaining,refresh}:{game:Game;remaining:number;refresh
  const k=my.kit,guide=k.guide&&showGuide?game.round.guide:null;
  return <section className="drawGrid"><div className="drawMain">
   {banner&&<div className="unlockBanner">{banner}</div>}
-  <div className="boardWrap"><Board list={s.list} ver={s.ver} guide={guide} canDraw={open} tool={tool} onCommit={commit}/><img className="wmark" src="/taxace-logo.png" alt="" aria-hidden="true"/>{!open&&<div className="lockedMsg">{remaining<=0?"Time's up! The Game Master will start voting.":'Waiting for the Game Master to open the workshop.'}</div>}</div>
+  <div className="boardWrap"><Board rnd={rnd} list={s.list} ver={s.ver} guide={guide} canDraw={open} tool={tool} onCommit={commit}/><img className="wmark" src="/taxace-logo.png" alt="" aria-hidden="true"/>{!open&&<div className="lockedMsg">{remaining<=0?"Time's up! The Game Master will start voting.":'Waiting for the Game Master to open the workshop.'}</div>}</div>
   <div className="toolbar">
    <div className="tgroup"><button className={tool.mode==='pen'?'on':''} onClick={()=>setTool({...tool,mode:'pen'})}>✏️ Pen</button>
     {k.colors.map(c=><button key={c} className={`sw${tool.mode==='pen'&&tool.color===c?' on':''}`} style={{background:c}} aria-label={`Color ${c}`} onClick={()=>setTool({...tool,mode:'pen',color:c})}/>)}</div>
